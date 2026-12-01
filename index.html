@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Ganjil IPS Kelas VIII — SMP NU Al Ma'ruf Kudus (2026/2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            nu: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Kustomisasi scrollbar & gaya cetak */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-nu-200 selection:text-nu-900">
+
+  <!-- ==================== HEADER UTAMA ==================== -->
+  <header class="bg-gradient-to-r from-nu-900 via-nu-800 to-teal-900 text-white shadow-lg sticky top-0 z-30 border-b-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identitas Sekolah & Ujian -->
+      <div class="flex items-center gap-3.5">
+        <!-- Lambang / Ikon Sekolah -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/10 border border-gold-400/50 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-7 h-7 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 9l10 6 10-6-10-6z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2 15l10 6 10-6" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-gold-500 text-nu-900 rounded-md">
+              Kurikulum Merdeka
+            </span>
+            <span class="text-xs text-nu-200 font-medium">Tahun Ajaran 2026/2027</span>
+          </div>
+          <h1 class="font-display font-extrabold text-sm sm:text-lg md:text-xl tracking-tight leading-snug mt-0.5">
+            ASAS GANJIL — IPS KELAS VIII
+          </h1>
+          <p class="text-xs sm:text-sm text-nu-100 font-medium">SMP NU Al Ma'ruf Kudus</p>
+        </div>
+      </div>
+
+      <!-- Kontrol Kanan: Timer & Tombol Mode Guru -->
+      <div class="flex items-center gap-2.5 sm:gap-3 ml-auto">
+        <!-- Timer Box (Tampil saat ujian berlangsung) -->
+        <div id="timer-container" class="hidden items-center gap-2 bg-nu-950/60 border border-nu-600 px-3.5 py-2 rounded-xl">
+          <svg class="w-4 h-4 text-gold-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-nu-300 leading-none">Sisa Waktu</div>
+            <div id="timer-display" class="font-mono font-bold text-base sm:text-lg text-white leading-tight">60:00</div>
+          </div>
+        </div>
+
+        <!-- Tombol Akses Cepat Kunci & Kisi-kisi (Mode Guru) -->
+        <button onclick="openTeacherPreview()" class="no-print inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 text-white border border-white/25 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer" title="Lihat Kunci Jawaban, Pembahasan & Kisi-Kisi">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="hidden sm:inline">Kunci & Kisi-Kisi</span>
+          <span class="sm:hidden">Kunci</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== VIEW 1: HALAMAN LOGIN / IDENTITAS PESERTA ==================== -->
+    <section id="view-intro" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+        <!-- Banner Atas -->
+        <div class="bg-gradient-to-br from-nu-800 to-teal-800 px-6 py-7 text-white relative overflow-hidden">
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-semibold mb-3">
+              Lembar Evaluasi Digital • 45 Butir Soal
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+              Asesmen Sumatif Akhir Semester (ASAS) Ganjil
+            </h2>
+            <p class="text-nu-100 mt-1.5 text-sm sm:text-base">
+              Mata Pelajaran Ilmu Pengetahuan Sosial (IPS) Kelas VIII — SMP NU Al Ma'ruf Kudus
+            </p>
+          </div>
+          <!-- Dekorasi Geometri -->
+          <div class="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-gold-400/10 pointer-events-none"></div>
+          <div class="absolute right-12 -top-12 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
+        </div>
+
+        <!-- Informasi Ujian Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-6 bg-slate-50 border-b border-slate-200">
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs text-slate-500 font-medium">Jumlah Soal</div>
+            <div class="font-display font-bold text-slate-800 text-base mt-0.5">40 PG + 5 Uraian</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs text-slate-500 font-medium">Alokasi Waktu</div>
+            <div class="font-display font-bold text-nu-700 text-base mt-0.5">60 Menit</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs text-slate-500 font-medium">Cakupan Elemen</div>
+            <div class="font-display font-bold text-slate-800 text-base mt-0.5">4 Materi Pokok</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+            <div class="text-xs text-slate-500 font-medium">Level Kognitif</div>
+            <div class="font-display font-bold text-amber-600 text-base mt-0.5">C1 — C4 (HOTS)</div>
+          </div>
+        </div>
+
+        <!-- Form Identitas Peserta Didik -->
+        <form id="start-form" class="p-6 sm:p-8 space-y-5">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-800">Data Identitas Peserta Didik</h3>
+            <p class="text-sm text-slate-500">Lengkapi identitas diri di bawah ini sebelum memulai asesmen.</p>
+          </div>
+
+          <!-- Alert Validasi -->
+          <div id="intro-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="intro-error-text">Mohon lengkapi nama lengkap, kelas, dan nomor absen Anda.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-6">
+              <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+              <input type="text" id="student-name" placeholder="Contoh: Ahmad Zaki Pratama" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none transition text-sm" required />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas <span class="text-red-500">*</span></label>
+              <select id="student-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none transition text-sm bg-white" required>
+                <option value="">Pilih Kelas</option>
+                <option value="VIII A">VIII A</option>
+                <option value="VIII B">VIII B</option>
+                <option value="VIII C">VIII C</option>
+                <option value="VIII D">VIII D</option>
+                <option value="VIII E">VIII E</option>
+                <option value="VIII F">VIII F</option>
+                <option value="VIII G">VIII G</option>
+                <option value="VIII H">VIII H</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="student-absen" class="block text-sm font-semibold text-slate-700 mb-1.5">No. Absen <span class="text-red-500">*</span></label>
+              <input type="number" id="student-absen" min="1" max="50" placeholder="01" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none transition text-sm" required />
+            </div>
+          </div>
+
+          <!-- Petunjuk Pengerjaan -->
+          <div class="bg-nu-50/70 border border-nu-200 rounded-xl p-4 text-sm text-nu-900 space-y-1.5">
+            <div class="font-bold flex items-center gap-2 text-nu-800">
+              <svg class="w-4 h-4 text-nu-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Petunjuk Pengerjaan:
+            </div>
+            <ul class="list-disc list-inside space-y-1 text-slate-700 text-xs sm:text-sm">
+              <li>Berdoalah terlebih dahulu sebelum mulai mengerjakan soal.</li>
+              <li>Soal terdiri atas <strong>40 Pilihan Ganda</strong> (Nomor 1–40) dan <strong>5 Uraian</strong> (Romawi II No. 1–5).</li>
+              <li>Gunakan panel <strong>Navigasi Soal</strong> untuk berpindah antar nomor secara cepat atau menandai soal <em>Ragu-ragu</em>.</li>
+              <li>Setelah selesai, klik tombol <strong>Kumpulkan Jawaban</strong> untuk melihat skor otomatis, kunci jawaban, dan pembahasan lengkap.</li>
+            </ul>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-nu-700 hover:bg-nu-800 active:scale-[0.99] text-white font-display font-bold px-7 py-3.5 rounded-xl shadow-md shadow-nu-700/20 transition cursor-pointer">
+              <span>Mulai Mengerjakan ASAS</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: AREA PENGERJAAN UJIAN ==================== -->
+    <section id="view-exam" class="hidden">
+      <!-- Bar Info Peserta & Progress -->
+      <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-nu-100 text-nu-800 font-display font-bold flex items-center justify-center text-sm" id="avatar-initials">
+            SIS
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 text-sm sm:text-base" id="display-student-name">Nama Peserta</div>
+            <div class="text-xs text-slate-500" id="display-student-meta">Kelas VIII • Absen 01</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex-1 min-w-[200px] max-w-md">
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span class="text-slate-600">Progres Pengerjaan</span>
+            <span class="text-nu-700" id="progress-text">0 / 45 Terjawab (0%)</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-nu-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Tombol Toggle Drawer Mobile -->
+        <button onclick="toggleMobileNav()" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Daftar Nomor</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- KARTU SOAL UTAMA (Kiri - 8 Kolom) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+          <!-- Header Soal -->
+          <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="q-badge-type" class="px-3 py-1 rounded-lg bg-nu-700 text-white font-display font-bold text-xs sm:text-sm">
+                Pilihan Ganda • No. 1
+              </span>
+              <span id="q-badge-cognitive" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">
+                Level C3
+              </span>
+            </div>
+            <span id="q-badge-element" class="text-xs font-medium text-slate-500">
+              Kondisi Geografis & Pelestarian SDA
+            </span>
+          </div>
+
+          <!-- Isi Pertanyaan & Ilustrasi -->
+          <div class="p-5 sm:p-7 space-y-5 flex-1">
+            <!-- Wadah Ilustrasi SVG (Jika soal memilikinya) -->
+            <div id="q-illustration-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto"></div>
+
+            <!-- Teks Pertanyaan -->
+            <div id="q-text" class="text-slate-800 text-base sm:text-[17px] leading-relaxed font-medium space-y-3"></div>
+
+            <!-- Opsi Pilihan Ganda (Nomor 1-40) -->
+            <div id="q-options-container" class="space-y-3 pt-1"></div>
+
+            <!-- Area Jawaban Uraian (Nomor 41-45 / Romawi II No. 1-5) -->
+            <div id="q-essay-container" class="hidden space-y-2 pt-1">
+              <label for="essay-input" class="block text-sm font-semibold text-slate-700">
+                Tuliskan jawaban uraian Anda secara jelas, runtut, dan lengkap:
+              </label>
+              <textarea id="essay-input" rows="6" placeholder="Ketik jawaban uraian Anda di sini..." class="w-full p-4 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none transition text-sm sm:text-base leading-relaxed"></textarea>
+              <div class="flex justify-between text-xs text-slate-400">
+                <span>Jawaban tersimpan otomatis saat Anda mengetik.</span>
+                <span id="essay-char-count">0 karakter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Navigasi Soal -->
+          <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button id="btn-doubt" onclick="toggleDoubt()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span id="btn-doubt-text">Ragu-ragu</span>
+            </button>
+
+            <button id="btn-next" onclick="nextQuestion()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-semibold text-sm transition cursor-pointer">
+              <span>Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button id="btn-finish-bottom" onclick="openConfirmModal()" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Kumpulkan Jawaban</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SIDEBAR NAVIGASI NOMOR SOAL (Kanan - 4 Kolom) -->
+        <aside id="nav-sidebar" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-24">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+            <h3 class="font-display font-bold text-slate-800 text-base">Navigasi Nomor Soal</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-nu-50 text-nu-700">45 Butir</span>
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-sm bg-blue-600 inline-block"></span>
+              <span>Sedang Dibuka</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-sm bg-emerald-600 inline-block"></span>
+              <span>Sudah Dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-sm bg-amber-400 inline-block"></span>
+              <span>Ragu-ragu</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-sm bg-slate-200 border border-slate-300 inline-block"></span>
+              <span>Belum Dijawab</span>
+            </div>
+          </div>
+
+          <!-- Grid Romawi I: Pilihan Ganda (1 - 40) -->
+          <div class="mb-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              I. Pilihan Ganda (No. 1 – 40)
+            </div>
+            <div id="grid-pg" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5"></div>
+          </div>
+
+          <!-- Grid Romawi II: Uraian (1 - 5) -->
+          <div class="mb-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              II. Uraian (Romawi II No. 1 – 5)
+            </div>
+            <div id="grid-essay" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Tombol Kumpulkan Jawaban -->
+          <button onclick="openConfirmModal()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-nu-700 to-emerald-600 hover:from-nu-800 hover:to-emerald-700 text-white font-display font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Kumpulkan Jawaban</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HASIL, PEMBAHASAN & MODE GURU ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Kartu Ringkasan Skor & Nilai Akhir -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-nu-900 via-nu-800 to-teal-900 px-6 py-6 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-gold-500 text-nu-950 font-bold text-xs uppercase tracking-wider">
+              Hasil Evaluasi & Kunci Pembahasan
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-2" id="res-student-name">
+              Peserta Didik
+            </h2>
+            <p class="text-nu-200 text-sm" id="res-student-meta">
+              Kelas VIII • SMP NU Al Ma'ruf Kudus • Waktu Selesai: -
+            </p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2.5">
+            <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-nu-900 hover:bg-nu-50 font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Cetak / Simpan PDF</span>
+            </button>
+            <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-nu-950 font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Unduh Rekap CSV</span>
+            </button>
+            <button onclick="resetExam()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+              <span>Ulangi Ujian</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Statistik Nilai -->
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 border-b border-slate-200">
+          <!-- Skor PG -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Benar Pilihan Ganda</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="res-pg-correct" class="font-display text-3xl font-extrabold text-nu-700">0</span>
+              <span class="text-sm text-slate-500 font-medium">/ 40 Soal</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1">Skor Murni PG: <strong id="res-pg-score">0</strong> / 100</div>
+          </div>
+
+          <!-- Skor Uraian (Input Koreksi Mandiri / Guru) -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Skor Uraian (5 Soal)</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="res-essay-score" class="font-display text-3xl font-extrabold text-amber-600">0</span>
+              <span class="text-sm text-slate-500 font-medium">/ 100</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1">Isi skor tiap uraian di bawah (0–20/soal)</div>
+          </div>
+
+          <!-- Nilai Akhir Gabungan (70% PG + 30% Uraian) -->
+          <div class="bg-gradient-to-br from-nu-50 to-emerald-50 p-4 rounded-xl border-2 border-nu-500 shadow-xs">
+            <div class="text-xs font-bold text-nu-800 uppercase">Nilai Akhir ASAS</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="res-final-score" class="font-display text-3xl font-extrabold text-nu-800">0.0</span>
+              <span id="res-predicate" class="text-xs font-bold px-2 py-0.5 rounded-md bg-nu-700 text-white">Predikat -</span>
+            </div>
+            <div class="text-xs text-nu-700 mt-1">Bobot: 70% PG + 30% Uraian</div>
+          </div>
+
+          <!-- Ketuntasan KKTP -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Status KKTP (Min. 75)</div>
+            <div id="res-status-badge" class="mt-2 inline-block px-3 py-1 rounded-lg font-display font-bold text-sm bg-slate-100 text-slate-700">
+              Menunggu Penilaian Uraian
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5">Kurikulum Merdeka SMP NU Al Ma'ruf</div>
+          </div>
+        </div>
+
+        <!-- Filter Tab Pembahasan -->
+        <div class="px-6 py-3 bg-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterReview('all')" id="tab-all" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-nu-700 text-white transition cursor-pointer">
+              Semua Soal (45)
+            </button>
+            <button onclick="filterReview('pg')" id="tab-pg" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Pilihan Ganda (1–40)
+            </button>
+            <button onclick="filterReview('essay')" id="tab-essay" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Uraian & Rubrik (Rom II 1–5)
+            </button>
+            <button onclick="filterReview('wrong')" id="tab-wrong" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+              Jawaban Salah / Kosong
+            </button>
+          </div>
+          <div class="text-xs text-slate-500">
+            Dilengkapi Kisi-kisi (Elemen, Sub-Materi, Level Kognitif & Pembahasan)
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Pembahasan Soal -->
+      <div id="review-list" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-semibold text-slate-700">SMP NU Al Ma'ruf Kudus — Asesmen Sumatif Akhir Semester (ASAS) Ganjil Tahun Ajaran 2026/2027</p>
+      <p class="mt-1">Mata Pelajaran Ilmu Pengetahuan Sosial (IPS) Kelas VIII • Kurikulum Merdeka</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL KONFIRMASI KUMPULKAN ==================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="text-center">
+        <h3 class="font-display font-bold text-lg text-slate-800">Kumpulkan Jawaban Sekarang?</h3>
+        <p id="confirm-summary-text" class="text-sm text-slate-600 mt-1.5">
+          Pastikan seluruh 40 soal Pilihan Ganda dan 5 soal Uraian telah diperiksa dengan teliti.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
+          Periksa Kembali
+        </button>
+        <button onclick="submitExam()" class="flex-1 py-2.5 px-4 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT BANK SOAL & LOGIKA UJIAN ==================== -->
+  <script>
+    // =========================================================================
+    // 1. ASET ILUSTRASI SVG KONTEKSTUAL (PG NO. 1 & URAIAN ROM II NO. 4)
+    // =========================================================================
+    const SVG_EL_NINO_LA_NINA = `
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+          Ilustrasi Perbandingan Fenomena El Niño dan La Niña di Samudra Pasifik & Indonesia
+        </div>
+        <svg viewBox="0 0 720 250" class="w-full h-auto rounded-lg border border-slate-200 bg-sky-50" xmlns="http://www.w3.org/2000/svg">
+          <!-- Panel Kiri: El Nino -->
+          <rect x="10" y="10" width="340" height="230" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text x="180" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b45309">1. KONDISI EL NIÑO</text>
+          
+          <!-- Daratan Indonesia (Kiri) -->
+          <path d="M25 145 Q55 125 85 140 T125 148 L125 220 L25 220 Z" fill="#d97706" opacity="0.85"/>
+          <text x="72" y="182" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#ffffff">INDONESIA</text>
+          <text x="72" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fef3c7">(Kemarau Kering)</text>
+
+          <!-- Lautan Pasifik Hangat ke Timur -->
+          <rect x="125" y="148" width="155" height="72" fill="#38bdf8"/>
+          <path d="M180 148 L280 148 L280 185 Q230 175 180 148 Z" fill="#ef4444" opacity="0.8"/>
+          <text x="232" y="166" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">Air Hangat ke Timur</text>
+
+          <!-- Daratan Amerika Selatan (Kanan) -->
+          <path d="M280 135 L335 125 L335 220 L280 220 Z" fill="#78716c"/>
+          <text x="308" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffffff">Amerika</text>
+          <text x="308" y="195" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#e7e5e4">Selatan</text>
+
+          <!-- Awan Hujan di Pasifik Tengah/Timur & Panah Angin Melemah -->
+          <ellipse cx="235" cy="78" rx="34" ry="16" fill="#94a3b8"/>
+          <ellipse cx="255" cy="82" rx="26" ry="14" fill="#64748b"/>
+          <line x1="225" y1="98" x2="218" y2="122" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,3"/>
+          <line x1="242" y1="98" x2="235" y2="122" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,3"/>
+          <line x1="258" y1="98" x2="251" y2="122" stroke="#0284c7" stroke-width="2" stroke-dasharray="3,3"/>
+          <circle cx="72" cy="72" r="16" fill="#f59e0b"/>
+          <text x="145" y="115" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#b45309">Angin Pasat Melemah →</text>
+
+          <!-- Panel Kanan: La Nina -->
+          <rect x="370" y="10" width="340" height="230" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="540" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#065f46">2. KONDISI LA NIÑA</text>
+
+          <!-- Daratan Indonesia (Kiri) -->
+          <path d="M385 145 Q415 125 445 140 T485 148 L485 220 L385 220 Z" fill="#15803d"/>
+          <text x="432" y="182" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#ffffff">INDONESIA</text>
+          <text x="432" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#d1fae5">(Curah Hujan Tinggi)</text>
+
+          <!-- Lautan Pasifik Hangat Mengumpul di Indonesia -->
+          <rect x="485" y="148" width="155" height="72" fill="#0284c7"/>
+          <path d="M485 148 L585 148 Q535 178 485 188 Z" fill="#f97316" opacity="0.85"/>
+          <text x="530" y="166" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">Air Hangat di Barat</text>
+
+          <!-- Daratan Amerika Selatan -->
+          <path d="M640 135 L695 125 L695 220 L640 220 Z" fill="#78716c"/>
+          <text x="668" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffffff">Amerika</text>
+          <text x="668" y="195" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#e7e5e4">Selatan</text>
+
+          <!-- Awan Hujan Lebat di Indonesia & Angin Pasat Menguat -->
+          <ellipse cx="430" cy="72" rx="36" ry="17" fill="#475569"/>
+          <ellipse cx="452" cy="76" rx="28" ry="15" fill="#334155"/>
+          <line x1="415" y1="92" x2="408" y2="122" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="432" y1="92" x2="425" y2="122" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="449" y1="92" x2="442" y2="122" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="565" y="115" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#065f46">← Angin Pasat Menguat</text>
+        </svg>
+      </div>
+    `;
+
+    const SVG_MENARA_KUDUS = `
+      <div class="max-w-xl mx-auto">
+        <div class="text-center text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+          Ilustrasi Arsitektur Bersejarah Menara Kudus (Masjid Al-Aqsha Manarat Qudus)
+        </div>
+        <svg viewBox="0 0 520 270" class="w-full h-auto rounded-lg border border-slate-200 bg-gradient-to-b from-amber-50 to-orange-50" xmlns="http://www.w3.org/2000/svg">
+          <!-- Langit & Awan Halus -->
+          <circle cx="435" cy="52" r="24" fill="#fde68a" opacity="0.8"/>
+          
+          <!-- Bagian Bawah: Kaki Menara Berundak Gaya Candi Jawa-Hindu -->
+          <rect x="175" y="218" width="170" height="22" rx="2" fill="#9a3412" stroke="#7c2d12" stroke-width="1.5"/>
+          <rect x="190" y="196" width="140" height="22" rx="2" fill="#b45309" stroke="#7c2d12" stroke-width="1.5"/>
+          
+          <!-- Badan Menara Bata Merah dengan Hiasan Piring Keramik -->
+          <rect x="205" y="116" width="110" height="80" fill="#c2410c" stroke="#7c2d12" stroke-width="1.5"/>
+          <!-- Panel Relief & Piring Hias -->
+          <rect x="218" y="128" width="34" height="54" fill="#9a3412" stroke="#fed7aa" stroke-width="1"/>
+          <rect x="268" y="128" width="34" height="54" fill="#9a3412" stroke="#fed7aa" stroke-width="1"/>
+          <circle cx="235" cy="145" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <circle cx="285" cy="145" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <circle cx="235" cy="166" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <circle cx="285" cy="166" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+
+          <!-- Leher / Ruang Bedug Terbuka di Puncak -->
+          <rect x="198" y="106" width="124" height="10" fill="#7c2d12"/>
+          <rect x="216" y="76" width="8" height="30" fill="#78350f"/>
+          <rect x="296" y="76" width="8" height="30" fill="#78350f"/>
+          <rect x="256" y="76" width="8" height="30" fill="#78350f"/>
+          <!-- Siluet Bedug -->
+          <ellipse cx="240" cy="92" rx="11" ry="7" fill="#451a03"/>
+
+          <!-- Atap Tajug Tumpang Dua Khas Masjid Nusantara -->
+          <polygon points="188,76 332,76 306,54 214,54" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
+          <polygon points="208,54 312,54 260,24" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+          <!-- Mustaka Puncak -->
+          <line x1="260" y1="12" x2="260" y2="24" stroke="#d97706" stroke-width="3"/>
+          <circle cx="260" cy="14" r="4" fill="#f59e0b"/>
+
+          <!-- Tanah / Pelataran -->
+          <rect x="40" y="240" width="440" height="14" rx="4" fill="#065f46"/>
+
+          <!-- Label Penunjuk Arsitektur -->
+          <line x1="312" y1="54" x2="365" y2="45" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="370" y="48" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b">Atap Tajug Tumpang Dua</text>
+          <text x="370" y="61" font-family="sans-serif" font-size="9.5" fill="#475569">(Tradisi Arsitektur Islam Jawa)</text>
+
+          <line x1="205" y1="155" x2="155" y2="155" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="150" y="152" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b">Struktur Bata Merah</text>
+          <text x="150" y="165" text-anchor="end" font-family="sans-serif" font-size="9.5" fill="#475569">(Corak Candi Hindu-Majapahit)</text>
+        </svg>
+      </div>
+    `;
+
+    // =========================================================================
+    // 2. BANK SOAL LENGKAP: 40 PILIHAN GANDA + 5 URAIAN SESUAI KISI-KISI
+    // =========================================================================
+    const QUESTIONS = [
+      // -------------------- PILIHAN GANDA (NOMOR 1 - 40) --------------------
+      {
+        id: 1,
+        numLabel: "Pilihan Ganda • No. 1",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Fenomena Iklim)",
+        subMaterial: "El Niño dan La Niña",
+        cognitive: "C3",
+        illustration: SVG_EL_NINO_LA_NINA,
+        question: "Perhatikan gambar perbandingan fenomena iklim El Niño dan La Niña di atas! Kedua fenomena global tersebut sering memicu kekeringan ekstrem saat El Niño maupun banjir bandang saat La Niña di wilayah Indonesia. Kebijakan pemerintah yang paling tepat dan komprehensif untuk mengurangi dampak kedua fenomena tersebut adalah ....",
+        options: [
+          "Menghentikan seluruh kegiatan ekspor hasil pertanian dan menutup jalur pelayaran internasional selama musim pancaroba",
+          "Membangun embung/waduk penampung air hujan, menerapkan teknologi modifikasi cuaca, melakukan normalisasi saluran drainase, serta memperkuat sistem peringatan dini BMKG",
+          "Memindahkan seluruh permukiman penduduk di pulau Jawa dan Sumatra ke wilayah pegunungan tinggi secara permanen",
+          "Mewajibkan petani hanya menanam tanaman perkebunan keras dan melarang penanaman padi sepanjang tahun"
+        ],
+        answer: 1,
+        explanation: "El Niño memicu kekeringan sedangkan La Niña memicu curah hujan ekstrem. Kebijakan mitigasi terpadu meliputi pembangunan embung/waduk untuk cadangan air saat kemarau, normalisasi drainase untuk mencegah banjir saat hujan lebat, modifikasi cuaca, serta peringatan dini BMKG."
+      },
+      {
+        id: 2,
+        numLabel: "Pilihan Ganda • No. 2",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Pelestarian Lingkungan)",
+        subMaterial: "Upaya Mengatasi Abrasi",
+        cognitive: "C3",
+        question: "Pemerintah daerah di kawasan pesisir utara Jawa Tengah menyusun rencana penanggulangan abrasi pantai yang semakin mengancam permukiman nelayan dan tambak warga. Kebijakan pelestarian wilayah pesisir yang paling tepat dan berkelanjutan untuk mengatasi masalah tersebut adalah ....",
+        options: [
+          "Melakukan penambangan pasir laut secara besar-besaran untuk memperluas daratan pantai",
+          "Membangun hotel dan pusat perbelanjaan bertingkat tepat di bibir pantai sebagai penahan angin laut",
+          "Melakukan rehabilitasi hutan mangrove (bakau) secara terpadu dan memasang alat pemecah ombak (breakwater) ramah lingkungan",
+          "Mengalihfungsikan seluruh kawasan hutan bakau pesisir menjadi tambak udang modern"
+        ],
+        answer: 2,
+        explanation: "Akar pohon mangrove mampu meredam energi gelombang laut dan mengikat sedimen lumpur, sedangkan pemecah ombak (breakwater) mengurangi hantaman gelombang langsung ke garis pantai sehingga abrasi dapat dicegah secara ekologis."
+      },
+      {
+        id: 3,
+        numLabel: "Pilihan Ganda • No. 3",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Fenomena Iklim)",
+        subMaterial: "Dampak El Niño dan La Niña",
+        cognitive: "C4",
+        question: "Perhatikan pernyataan-pernyataan berikut mengenai fenomena iklim global di Indonesia!<br/>(1) Saat El Niño terjadi, suhu muka laut di Samudra Pasifik bagian tengah dan timur menghangat sehingga curah hujan di Indonesia menurun drastis.<br/>(2) Fenomena El Niño berpotensi menyebabkan kekeringan lahan sawah tadah hujan dan kebakaran hutan.<br/>(3) Saat La Niña menguat, curah hujan di sebagian besar wilayah Indonesia meningkat di atas normal.<br/>(4) La Niña selalu menguntungkan petani karena tidak pernah menimbulkan banjir atau tanah longsor.<br/><br/>Berdasarkan pernyataan di atas, kesimpulan yang paling tepat adalah ....",
+        options: [
+          "El Niño dan La Niña sama-sama menyebabkan musim kemarau berkepanjangan di seluruh kepulauan Indonesia",
+          "El Niño berdampak pada penurunan curah hujan dan risiko kekeringan pertanian, sedangkan La Niña meningkatkan curah hujan yang berpotensi memicu bencana hidrometeorologi",
+          "Fenomena El Niño hanya memengaruhi sektor perikanan laut dan tidak berdampak pada sektor pertanian darat",
+          "La Niña menurunkan intensitas hujan di Indonesia sehingga petani harus menyiapkan pompa irigasi"
+        ],
+        answer: 1,
+        explanation: "Pernyataan (1), (2), dan (3) benar. El Niño menurunkan curah hujan (kekeringan/gagal panen), sedangkan La Niña meningkatkan curah hujan secara ekstrem yang berisiko memicu banjir dan longsor."
+      },
+      {
+        id: 4,
+        numLabel: "Pilihan Ganda • No. 4",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Tenaga Geologi)",
+        subMaterial: "Aktivitas Tektonik (Sesar Palu-Koro)",
+        cognitive: "C2",
+        question: "Kota Palu di Sulawesi Tengah terletak pada jalur patahan aktif yang dikenal sebagai Sesar Palu-Koro. Keberadaan sesar tersebut membentuk bentang alam berupa lembah memanjang yang diapit pegunungan serta menjadikan wilayah tersebut rawan mengalami gempa bumi tektonik. Proses geologi utama yang memengaruhi pembentukan bentang alam wilayah tersebut adalah ....",
+        options: [
+          "Tenaga eksogen berupa erosi angin dan pengikisan gelombang laut",
+          "Tenaga endogen berupa aktivitas tektonisme (patahan/sesar kerak bumi)",
+          "Tenaga eksogen berupa pelapukan biologis oleh tumbuhan",
+          "Aktivitas sedimentasi sungai di daerah dataran rendah pantai"
+        ],
+        answer: 1,
+        explanation: "Sesar atau patahan merupakan hasil dari tenaga endogen (tektonisme) yang berasal dari pergerakan lempeng di dalam kerak bumi sehingga membentuk struktur lembah patahan (graben) dan pegunungan."
+      },
+      {
+        id: 5,
+        numLabel: "Pilihan Ganda • No. 5",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Perubahan Iklim)",
+        subMaterial: "Mitigasi Kekeringan pada Sektor Pertanian",
+        cognitive: "C3",
+        question: "Musim kemarau panjang melanda sejumlah wilayah sentra pangan sehingga debit air irigasi menyusut tajam dan ribuan hektare lahan sawah mengalami kekeringan. Kebijakan pemerintah yang paling tepat untuk membantu petani mengatasi dampak langsung kondisi tersebut adalah ....",
+        options: [
+          "Menaikkan pajak bumi dan bangunan bagi lahan pertanian yang tidak ditanami",
+          "Menyalurkan bantuan pompa air, membangun embung desa, serta mendistribusikan benih padi varietas unggul tahan kekeringan",
+          "Mewajibkan petani menjual lahan sawahnya kepada pengembang kawasan industri",
+          "Mengimpor seluruh kebutuhan beras tanpa memberikan pendampingan kepada petani lokal"
+        ],
+        answer: 1,
+        explanation: "Solusi konkret menghadapi kekeringan pertanian meliputi penyediaan sarana air (pompa air dan embung) serta adaptasi varietas benih tahan kering agar produksi pangan tetap terjaga."
+      },
+      {
+        id: 6,
+        numLabel: "Pilihan Ganda • No. 6",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Perubahan Iklim)",
+        subMaterial: "Dampak Peningkatan Suhu Udara",
+        cognitive: "C2",
+        question: "Padatnya bangunan beton, minimnya ruang terbuka hijau, serta emisi kendaraan bermotor menyebabkan suhu udara di kawasan perkotaan pada siang hari meningkat tajam. Dampak langsung peningkatan suhu udara akibat perubahan iklim terhadap kesehatan masyarakat adalah ....",
+        options: [
+          "Meningkatnya risiko dehidrasi berat, kelelahan akibat panas (heatstroke), serta gangguan saluran pernapasan",
+          "Meningkatnya kekebalan tubuh masyarakat terhadap infeksi virus flu",
+          "Menurunnya kebutuhan konsumsi air mineral harian pada pekerja luar ruangan",
+          "Berkurangnya kasus penyakit kulit dan iritasi mata pada penduduk kota"
+        ],
+        answer: 0,
+        explanation: "Peningkatan suhu udara ekstrem di perkotaan (efek pulau bahang/urban heat island) memicu dehidrasi, heatstroke (sengatan panas), serta memperburuk kualitas udara yang mengganggu pernapasan."
+      },
+      {
+        id: 7,
+        numLabel: "Pilihan Ganda • No. 7",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Mitigasi Bencana)",
+        subMaterial: "Upaya Pencegahan Banjir (Drainase)",
+        cognitive: "C2",
+        question: "Saat musim hujan tiba, beberapa permukiman di wilayah Kabupaten Kudus mengalami genangan banjir akibat curah hujan tinggi yang diperparah oleh tersumbatnya selokan dan saluran drainase oleh tumpukan sampah. Masyarakat bersama perangkat desa kemudian mengadakan kegiatan kerja bakti membersihkan saluran air. Tujuan utama kegiatan tersebut adalah ....",
+        options: [
+          "Mengubah fungsi saluran irigasi menjadi tempat pembuangan sampah sementara warga",
+          "Memperlancar aliran air pada saluran drainase agar air hujan tidak meluap ke permukiman warga",
+          "Mengurangi volume curah hujan yang turun di wilayah Kabupaten Kudus",
+          "Menghilangkan kewajiban pemerintah daerah dalam merawat infrastruktur jalan"
+        ],
+        answer: 1,
+        explanation: "Membersihkan sampah dan endapan lumpur pada selokan/drainase bertujuan memperlancar aliran air sehingga kapasitas tampung saluran optimal dan mencegah air meluap menjadi banjir."
+      },
+      {
+        id: 8,
+        numLabel: "Pilihan Ganda • No. 8",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Perubahan Iklim)",
+        subMaterial: "Dampak Perubahan Iklim pada Pertanian",
+        cognitive: "C3",
+        question: "Para petani di Desa Makmur mengeluhkan perubahan suhu udara dan ketidakpastian awal musim hujan dalam beberapa tahun terakhir. Hujan sering datang terlambat namun turun dengan intensitas sangat lebat dalam waktu singkat. Dampak perubahan iklim yang dialami oleh para petani di Desa Makmur adalah ....",
+        options: [
+          "Masa panen menjadi selalu seragam dan harga jual gabah stabil sepanjang tahun",
+          "Terjadinya pergeseran jadwal tanam, meningkatnya serangan hama penyakit tanaman, serta tingginya risiko gagal panen (puso)",
+          "Kesuburan tanah meningkat secara alami tanpa memerlukan pemupukan maupun pengairan",
+          "Kebutuhan biaya produksi pertanian menurun drastis karena cuaca mudah diprediksi"
+        ],
+        answer: 1,
+        explanation: "Ketidakpastian awal musim hujan mengacaukan kalender tanam tradisional (pranata mangsa), memicu ledakan hama akibat kelembapan tidak menentu, dan meningkatkan risiko gagal panen."
+      },
+      {
+        id: 9,
+        numLabel: "Pilihan Ganda • No. 9",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Pemanasan Global)",
+        subMaterial: "Pemanasan Global dan Emisi Gas Rumah Kaca",
+        cognitive: "C4",
+        question: "Cermati empat fenomena lingkungan berikut ini:<br/>1. Meningkatnya suhu rata-rata permukaan bumi.<br/>2. Mencairnya lapisan es di wilayah kutub dan gletser pegunungan.<br/>3. Kenaikan permukaan air laut yang mengancam wilayah pesisir.<br/>4. Tingginya penggunaan bahan bakar fosil (batu bara dan minyak bumi) yang menghasilkan emisi gas rumah kaca.<br/><br/>Urutan hubungan sebab-akibat terjadinya pemanasan global yang paling tepat adalah ....",
+        options: [
+          "3 → 2 → 1 → 4",
+          "2 → 3 → 4 → 1",
+          "4 → 1 → 2 → 3",
+          "1 → 4 → 3 → 2"
+        ],
+        answer: 2,
+        explanation: "Proses sebab-akibat pemanasan global dimulai dari tingginya emisi gas rumah kaca akibat pembakaran bahan bakar fosil (4) → memerangkap panas sehingga suhu bumi naik (1) → es di kutub mencair (2) → permukaan air laut naik (3)."
+      },
+      {
+        id: 10,
+        numLabel: "Pilihan Ganda • No. 10",
+        type: "pg",
+        element: "Kondisi Geografis & Pelestarian SDA (Pelestarian Lingkungan)",
+        subMaterial: "Program Jumat Hijau",
+        cognitive: "C2",
+        question: "SMP NU Al Ma'ruf Kudus secara rutin melaksanakan program 'Jumat Hijau' yang diisi dengan kegiatan menanam tanaman peneduh, merawat taman kelas, serta memilah sampah organik dan anorganik. Manfaat kegiatan tersebut secara berkelanjutan bagi lingkungan sekolah adalah ....",
+        options: [
+          "Menjadikan halaman sekolah semakin sempit sehingga siswa tidak dapat berolahraga",
+          "Menciptakan lingkungan belajar yang sejuk dan asri, mengurangi timbulan sampah, serta menumbuhkan karakter peduli lingkungan pada peserta didik",
+          "Menggantikan seluruh tugas petugas kebersihan sekolah sepenuhnya oleh siswa",
+          "Meningkatkan penggunaan plastik sekali pakai di lingkungan kantin sekolah"
+        ],
+        answer: 1,
+        explanation: "Program Jumat Hijau memberikan manfaat ekologis jangka panjang (udara sejuk, pengurangan sampah) sekaligus manfaat edukatif berupa pembiasaan karakter peduli lingkungan."
+      },
+
+      // -------------------- KEMASYARAKATAN & NORMA SOSIAL (NO. 11 - 20) --------------------
+      {
+        id: 11,
+        numLabel: "Pilihan Ganda • No. 11",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Penerapan Norma Kesusilaan",
+        cognitive: "C2",
+        question: "Saat jam istirahat, Raka menemukan sebuah dompet berisi uang dan kartu identitas di koridor sekolah. Tanpa ragu, Raka segera menyerahkan dompet tersebut kepada guru piket agar dikembalikan kepada pemiliknya. Jenis norma yang diterapkan oleh Raka dalam peristiwa tersebut adalah ....",
+        options: [
+          "Norma kesusilaan, karena dorongan kejujuran bersumber dari suara hati nurani manusia",
+          "Norma kesopanan, karena berkaitan dengan tata cara berpakaian di lingkungan sekolah",
+          "Norma hukum, karena diatur dalam kitab undang-undang hukum pidana tentang lalu lintas",
+          "Norma adat istiadat, karena merupakan upacara tradisi masyarakat daerah setempat"
+        ],
+        answer: 0,
+        explanation: "Norma kesusilaan adalah peraturan hidup yang bersumber dari hati nurani manusia tentang baik dan buruk, seperti sikap jujur, amanah, dan tidak mengambil hak orang lain."
+      },
+      {
+        id: 12,
+        numLabel: "Pilihan Ganda • No. 12",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Penegakan Norma dan Aturan Lingkungan",
+        cognitive: "C3",
+        question: "Di suatu lingkungan permukiman, beberapa warga masih sering membuang sampah rumah tangga ke aliran sungai sehingga air sungai tercemar, berbau tidak sedap, dan menyumbat aliran air. Sebagai ketua RT yang bijaksana, tindakan paling tepat yang harus dilakukan untuk mengatasi permasalahan tersebut adalah ....",
+        options: [
+          "Membiarkan kebiasaan warga tersebut karena sungai merupakan fasilitas umum milik bersama",
+          "Memarahi warga yang membuang sampah di depan umum tanpa memberikan jalan keluar pengelolaan sampah",
+          "Mengadakan musyawarah warga untuk menyepakati tata tertib larangan membuang sampah ke sungai, menyediakan tempat sampah terpilah, serta membentuk jadwal pengangkutan sampah",
+          "Menutup seluruh akses jalan menuju sungai dengan tembok permanen tanpa pemberitahuan"
+        ],
+        answer: 2,
+        explanation: "Penyelesaian pelanggaran aturan sosial di masyarakat perlu dilakukan melalui musyawarah untuk membuat kesepakatan bersama sekaligus menyediakan solusi fasilitas pembuangan sampah."
+      },
+      {
+        id: 13,
+        numLabel: "Pilihan Ganda • No. 13",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Sikap Saling Menghargai di Sekolah",
+        cognitive: "C3",
+        question: "Dalam sebuah diskusi kelas, seorang siswa mengejek dan menertawakan pendapat temannya yang berbeda pandangan hingga membuat temannya merasa minder dan enggan berbicara lagi. Upaya terbaik yang perlu dilakukan pihak sekolah untuk mengatasi serta mencegah terulangnya perilaku tersebut adalah ....",
+        options: [
+          "Melarang seluruh siswa menyampaikan pendapat saat kegiatan pembelajaran berlangsung",
+          "Melakukan pembinaan dan mediasi edukatif kepada siswa yang mengejek serta menanamkan budaya saling menghargai keberagaman pendapat di kelas",
+          "Mengeluarkan siswa yang mengejek dari sekolah pada hari itu juga tanpa proses pembinaan",
+          "Meminta siswa yang diejek untuk pindah ke kelas lain agar tidak bertemu lagi"
+        ],
+        answer: 1,
+        explanation: "Sekolah berfungsi membina karakter peserta didik melalui pendekatan edukatif, mediasi, dan pembiasaan sikap saling menghormati perbedaan pendapat (toleransi)."
+      },
+      {
+        id: 14,
+        numLabel: "Pilihan Ganda • No. 14",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Penerapan Nilai Kejujuran",
+        cognitive: "C3",
+        question: "Nabila menemukan uang sejumlah Rp50.000,00 jatuh di ruang kelas yang sedang kosong. Meskipun tidak ada seorang pun yang melihatnya, Nabila tetap mengumumkan temuan tersebut di depan kelas dan menyerahkannya kepada bendahara kelas. Kesimpulan makna penerapan norma dari tindakan Nabila tersebut adalah ....",
+        options: [
+          "Kepatuhan terhadap norma hanya perlu dilakukan apabila ada guru atau petugas yang mengawasi",
+          "Kesadaran moral dan integritas diri yang tinggi membuat seseorang tetap mematuhi norma meskipun tanpa pengawasan orang lain",
+          "Tindakan jujur dilakukan semata-mata untuk memperoleh hadiah uang dari pemiliknya",
+          "Norma sosial hanya berlaku di lingkungan sekolah dan tidak berlaku di lingkungan rumah"
+        ],
+        answer: 1,
+        explanation: "Tindakan Nabila menunjukkan internalisasi norma yang matang, yakni kepatuhan berdasarkan kesadaran diri dan integritas moral tanpa bergantung pada pengawasan pihak luar."
+      },
+      {
+        id: 15,
+        numLabel: "Pilihan Ganda • No. 15",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Musyawarah dalam Perbedaan Pendapat",
+        cognitive: "C3",
+        question: "Saat mengerjakan tugas proyek kelompok IPS, ketua kelompok memaksakan idenya sendiri dan menolak mendengarkan usulan anggota lain sehingga terjadi perdebatan. Tindakan penyelesaian masalah yang paling sesuai dengan norma kehidupan bermasyarakat adalah ....",
+        options: [
+          "Anggota yang berbeda pendapat keluar dari kelompok dan tidak mengerjakan tugas",
+          "Mengadakan musyawarah kelompok dengan memberikan kesempatan setiap anggota menyampaikan ide secara santun untuk mencapai mufakat",
+          "Membiarkan ketua kelompok mengerjakan seluruh tugas sendirian tanpa bantuan anggota",
+          "Melakukan pemungutan suara secara paksa dengan mengancam anggota yang tidak setuju"
+        ],
+        answer: 1,
+        explanation: "Musyawarah untuk mufakat dengan menghargai setiap pendapat merupakan penerapan norma kesopanan, kesusilaan, dan nilai demokrasi Pancasila."
+      },
+      {
+        id: 16,
+        numLabel: "Pilihan Ganda • No. 16",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Identifikasi Perilaku Sesuai Norma",
+        cognitive: "C2",
+        question: "Perhatikan empat pernyataan tindakan di lingkungan sekolah dan masyarakat berikut ini!<br/>(1) Siswa menerobos antrean saat membeli makanan di kantin sekolah.<br/>(2) Pengendara motor berhenti di belakang garis marka saat lampu lalu lintas menyala merah.<br/>(3) Warga menyalakan musik dengan volume sangat keras hingga larut malam.<br/>(4) Peserta didik mencoret-coret dinding fasilitas umum di taman kota.<br/><br/>Tindakan yang <strong>bukan</strong> merupakan pelanggaran norma ditunjukkan oleh nomor ....",
+        options: [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        answer: 1,
+        explanation: "Berhenti di belakang garis marka saat lampu merah (2) merupakan perilaku patuh terhadap norma hukum lalu lintas. Sedangkan nomor (1), (3), dan (4) adalah pelanggaran norma."
+      },
+      {
+        id: 17,
+        numLabel: "Pilihan Ganda • No. 17",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Sanksi Norma Hukum (Lalu Lintas)",
+        cognitive: "C2",
+        question: "Seorang pengendara sepeda motor nekat menerobos lampu lalu lintas yang menyala merah di perempatan jalan raya sehingga membahayakan pengendara lain. Petugas polisi lalu lintas yang berjaga segera menghentikannya dan memberikan surat tilang. Jenis sanksi yang diterima pengendara tersebut termasuk sanksi ....",
+        options: [
+          "Norma kesopanan berupa cemoohan dari pengguna jalan lain",
+          "Norma kesusilaan berupa rasa penyesalan dalam hati nurani",
+          "Norma hukum yang bersifat tegas, nyata, dan memaksa berupa denda atau hukuman sesuai undang-undang",
+          "Norma agama berupa dosa yang balasannya diterima di akhirat kelak"
+        ],
+        answer: 2,
+        explanation: "Tilang merupakan penegakan norma hukum lalu lintas yang memiliki sanksi tegas, nyata, dan memaksa yang dijatuhkan oleh aparat berwenang negara."
+      },
+      {
+        id: 18,
+        numLabel: "Pilihan Ganda • No. 18",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Pelanggaran Keselamatan Berkendara",
+        cognitive: "C3",
+        question: "Sekelompok remaja mengendarai sepeda motor dengan kecepatan tinggi di jalan raya tanpa mengenakan helm standar dan tanpa memiliki Surat Izin Mengemudi (SIM). Alasan utama perilaku tersebut dikategorikan sebagai pelanggaran norma adalah ....",
+        options: [
+          "Membahayakan keselamatan jiwa diri sendiri dan pengguna jalan lain serta melanggar peraturan perundang-undangan lalu lintas",
+          "Mengurangi pendapatan bengkel sepeda motor di sekitar jalan raya",
+          "Membuat sepeda motor menjadi lebih boros bahan bakar minyak",
+          "Tidak sesuai dengan tren mode berpakaian anak muda masa kini"
+        ],
+        answer: 0,
+        explanation: "Aturan lalu lintas (wajib helm SNI, batas kecepatan, dan kepemilikan SIM) dibuat untuk melindungi keselamatan jiwa manusia dan ketertiban umum."
+      },
+      {
+        id: 19,
+        numLabel: "Pilihan Ganda • No. 19",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Pelanggaran Norma Agama",
+        cognitive: "C4",
+        question: "Ketika guru sedang menjelaskan materi pelajaran di depan kelas, seorang peserta didik memotong pembicaraan dengan nada tinggi, berbicara kasar, dan bersikap tidak menghormati gurunya. Perilaku peserta didik tersebut tidak hanya melanggar norma kesopanan, tetapi juga merupakan pelanggaran terhadap norma agama karena ....",
+        options: [
+          "Guru memiliki kewenangan memberikan nilai rapor pada akhir semester",
+          "Seluruh ajaran agama memerintahkan umatnya untuk berakhlak mulia, bertutur kata santun, serta memuliakan guru sebagai orang tua di sekolah",
+          "Berbicara kasar di kelas diatur secara khusus dalam undang-undang perdagangan",
+          "Peraturan tata tertib sekolah disusun berdasarkan kesepakatan pengurus OSIS saja"
+        ],
+        answer: 1,
+        explanation: "Norma agama bersumber dari wahyu Tuhan Yang Maha Esa yang mewajibkan manusia menjaga lisan (bertutur kata baik), menghormati orang tua dan guru, serta menjauhi perilaku tercela."
+      },
+      {
+        id: 20,
+        numLabel: "Pilihan Ganda • No. 20",
+        type: "pg",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Pencegahan Tindak Kriminal (Pencurian)",
+        cognitive: "C3",
+        question: "Dalam beberapa pekan terakhir terjadi beberapa kasus pencurian sepeda motor di sebuah kawasan perumahan warga. Upaya pencegahan (preventif) yang paling tepat dan sesuai dengan aturan hukum untuk mengatasi permasalahan tersebut adalah ....",
+        options: [
+          "Menghakimi secara main hakim sendiri setiap orang asing yang melintas di depan perumahan",
+          "Mengaktifkan kembali sistem keamanan lingkungan (siskamling/ronda malam) secara bergilir, memasang penerangan jalan, dan berkoordinasi dengan pihak kepolisian",
+          "Memasang jebakan aliran listrik bertegangan tinggi di pagar rumah tanpa rambu peringatan",
+          "Melarang seluruh warga keluar rumah pada siang maupun malam hari"
+        ],
+        answer: 1,
+        explanation: "Upaya preventif yang sesuai hukum adalah memperkuat partisipasi warga melalui siskamling terkoordinasi dan melapor/bekerja sama dengan aparat kepolisian, bukan main hakim sendiri."
+      },
+
+      // -------------------- LEMBAGA KEUANGAN & PERBANKAN (NO. 21 - 30) --------------------
+      {
+        id: 21,
+        numLabel: "Pilihan Ganda • No. 21",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Bank Sentral)",
+        subMaterial: "Peran dan Tugas Bank Indonesia",
+        cognitive: "C4",
+        question: "Bank Indonesia (BI) memiliki tujuan tunggal untuk mencapai dan memelihara kestabilan nilai rupiah, baik kestabilan terhadap harga barang dan jasa maupun terhadap mata uang negara lain. Apabila Bank Indonesia tidak menjalankan tugas menjaga kestabilan nilai rupiah secara optimal, dampak ekonomi yang akan terjadi di masyarakat adalah ....",
+        options: [
+          "Harga kebutuhan pokok menjadi sangat murah sehingga petani mengalami keuntungan berlipat",
+          "Terjadi inflasi tinggi (kenaikan harga barang secara terus-menerus), nilai tukar rupiah melemah, dan daya beli masyarakat menurun drastis",
+          "Seluruh masyarakat tidak lagi memerlukan uang tunai maupun rekening bank dalam bertransaksi",
+          "Jumlah lapangan pekerjaan baru meningkat pesat di semua sektor industri"
+        ],
+        answer: 1,
+        explanation: "Kegagalan menjaga kestabilan nilai rupiah menyebabkan inflasi tinggi (harga barang melonjak) dan depresiasi kurs rupiah, yang berujung pada turunnya daya beli masyarakat dan ketidakpastian ekonomi."
+      },
+      {
+        id: 22,
+        numLabel: "Pilihan Ganda • No. 22",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Layanan Perbankan)",
+        subMaterial: "Manfaat Perbankan Digital",
+        cognitive: "C2",
+        question: "Saat ini masyarakat dapat melakukan pembayaran tagihan listrik, pembelian tiket, hingga transfer dana antarbank hanya melalui aplikasi mobile banking di ponsel pintar. Fenomena tersebut menunjukkan manfaat layanan perbankan modern bagi masyarakat, yaitu ....",
+        options: [
+          "Menghapus kewajiban nasabah untuk memiliki saldo tabungan di bank",
+          "Mempermudah dan mempercepat transaksi keuangan secara efisien kapan saja dan di mana saja tanpa harus selalu mengantre di kantor bank",
+          "Meningkatkan risiko kehilangan uang tunai saat bepergian jarak jauh",
+          "Membatasi masyarakat untuk hanya bertransaksi pada jam kerja kantor bank"
+        ],
+        answer: 1,
+        explanation: "Layanan perbankan digital (mobile banking/internet banking) memberikan efisiensi waktu dan kemudahan akses transaksi keuangan 24 jam secara aman dan praktis."
+      },
+      {
+        id: 23,
+        numLabel: "Pilihan Ganda • No. 23",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Fungsi Bank)",
+        subMaterial: "Manfaat Utama Bank",
+        cognitive: "C1",
+        question: "Sebagai lembaga intermediasi keuangan, lembaga perbankan memiliki peran vital dalam perekonomian nasional. Salah satu manfaat utama bank bagi masyarakat dalam kegiatan ekonomi adalah ....",
+        options: [
+          "Menghimpun dana dari masyarakat dalam bentuk simpanan dan menyalurkannya kembali dalam bentuk kredit atau pinjaman modal",
+          "Menetapkan tarif pajak penghasilan dan bea cukai barang impor",
+          "Memproduksi barang-barang kebutuhan pokok untuk dijual di pasar tradisional",
+          "Mengatur harga jual gabah dan pupuk bersubsidi di tingkat desa"
+        ],
+        answer: 0,
+        explanation: "Fungsi utama bank adalah sebagai perantara keuangan (financial intermediary), yaitu menghimpun dana dari pihak kelebihan dana (simpanan) dan menyalurkannya kepada pihak yang membutuhkan dana (kredit)."
+      },
+      {
+        id: 24,
+        numLabel: "Pilihan Ganda • No. 24",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Jenis-Jenis Bank)",
+        subMaterial: "Tugas Bank Perkreditan Rakyat (BPR)",
+        cognitive: "C1",
+        question: "Berdasarkan Undang-Undang Perbankan di Indonesia, jenis bank dibedakan menjadi Bank Sentral, Bank Umum, dan Bank Perkreditan Rakyat (BPR). Tugas atau kegiatan usaha yang dijalankan oleh Bank Perkreditan Rakyat (BPR) adalah ....",
+        options: [
+          "Mencetak dan mengedarkan uang kertas serta uang logam rupiah",
+          "Menghimpun dana masyarakat dalam bentuk tabungan dan deposito berjangka serta menyalurkan kredit bagi pelaku usaha mikro, kecil, dan menengah (UMKM)",
+          "Menyelenggarakan kliring nasional dan lalu lintas pembayaran giro antarnegara",
+          "Melakukan kegiatan penyertaan modal di bursa saham internasional"
+        ],
+        answer: 1,
+        explanation: "BPR bertugas menghimpun dana (tabungan & deposito) dan menyalurkan kredit terutama untuk masyarakat pedesaan dan UMKM, namun BPR dilarang menerima simpanan giro dan ikut dalam lalu lintas pembayaran."
+      },
+      {
+        id: 25,
+        numLabel: "Pilihan Ganda • No. 25",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Lembaga Keuangan Bukan Bank)",
+        subMaterial: "Contoh Lembaga Keuangan Bukan Bank",
+        cognitive: "C1",
+        question: "Perhatikan daftar lembaga keuangan di Indonesia berikut ini!<br/>1. Bank Rakyat Indonesia (BRI)<br/>2. PT Pegadaian<br/>3. Perusahaan Asuransi Jiwa<br/>4. Bank Central Asia (BCA)<br/>5. Dana Pensiun (Taspen)<br/><br/>Lembaga yang termasuk ke dalam kelompok <strong>Lembaga Keuangan Bukan Bank (LKBB)</strong> ditunjukkan oleh nomor ....",
+        options: [
+          "1, 2, dan 3",
+          "1, 3, dan 4",
+          "2, 3, dan 5",
+          "2, 4, dan 5"
+        ],
+        answer: 2,
+        explanation: "BRI dan BCA adalah Bank Umum. Sedangkan Pegadaian, Perusahaan Asuransi, Dana Pensiun, Koperasi Simpan Pinjam, dan Perusahaan Pembiayaan (Leasing) merupakan Lembaga Keuangan Bukan Bank (LKBB)."
+      },
+      {
+        id: 26,
+        numLabel: "Pilihan Ganda • No. 26",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Produk Perbankan)",
+        subMaterial: "Manfaat Kartu ATM / Debit",
+        cognitive: "C1",
+        question: "Hampir setiap nasabah tabungan di bank umum mendapatkan fasilitas berupa kartu ATM atau kartu debit. Manfaat utama penggunaan kartu ATM atau kartu debit bagi nasabah adalah ....",
+        options: [
+          "Mempermudah penarikan uang tunai melalui mesin ATM, pengecekan saldo, transfer dana, serta pembayaran belanja nontunai secara langsung dari saldo tabungan",
+          "Memberikan pinjaman uang tanpa batas meskipun saldo rekening nasabah kosong",
+          "Menggantikan fungsi Kartu Tanda Penduduk (KTP) dalam pengurusan paspor",
+          "Menghapus seluruh biaya administrasi bulanan dan pajak bunga tabungan"
+        ],
+        answer: 0,
+        explanation: "Kartu ATM/debit memudahkan nasabah mengakses rekening tabungannya untuk tarik tunai, transfer, cek saldo, dan pembayaran di mesin EDC secara langsung sesuai saldo yang dimiliki."
+      },
+      {
+        id: 27,
+        numLabel: "Pilihan Ganda • No. 27",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Produk Perbankan)",
+        subMaterial: "Manfaat Produk Kredit Bank",
+        cognitive: "C2",
+        question: "Sebuah usaha konveksi bordir di Kabupaten Kudus mengajukan fasilitas kredit usaha rakyat (KUR) ke bank untuk membeli mesin bordir komputer tambahan agar kapasitas produksinya meningkat. Manfaat produk kredit atau pinjaman bank dalam kasus tersebut adalah ....",
+        options: [
+          "Mengurangi jumlah tenaga kerja yang dibutuhkan di sektor industri kecil",
+          "Membantu penyediaan modal usaha produktif sehingga pelaku usaha dapat mengembangkan bisnis dan meningkatkan pendapatan",
+          "Menyimpan kelebihan uang kas perusahaan agar tidak digunakan untuk produksi",
+          "Mengalihkan kepemilikan usaha konveksi sepenuhnya kepada pihak bank"
+        ],
+        answer: 1,
+        explanation: "Kredit produktif dari bank berperan vital sebagai sumber pembiayaan/modal kerja maupun investasi untuk memperluas skala usaha masyarakat."
+      },
+      {
+        id: 28,
+        numLabel: "Pilihan Ganda • No. 28",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Produk Perbankan)",
+        subMaterial: "Fungsi Tabungan dan Deposito",
+        cognitive: "C1",
+        question: "Bank menyediakan produk simpanan berupa tabungan yang dapat ditarik sewaktu-waktu serta deposito berjangka yang pencairannya sesuai jangka waktu tertentu (misalnya 3, 6, atau 12 bulan). Fungsi utama produk tabungan dan deposito bagi masyarakat adalah ....",
+        options: [
+          "Menyimpan dana masyarakat secara aman dari risiko pencurian sekaligus memperoleh imbal hasil berupa bunga atau bagi hasil",
+          "Meminjam uang dari bank untuk membiayai kebutuhan konsumsi harian",
+          "Membayar denda pelanggaran lalu lintas di pengadilan negeri",
+          "Menukarkan barang hasil panen dengan barang kebutuhan pokok secara barter"
+        ],
+        answer: 0,
+        explanation: "Tabungan dan deposito berfungsi sebagai sarana penyimpanan uang yang aman (dijamin LPS sesuai ketentuan) dan memberikan keuntungan bunga/bagi hasil."
+      },
+      {
+        id: 29,
+        numLabel: "Pilihan Ganda • No. 29",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Jenis-Jenis Bank)",
+        subMaterial: "Pengertian Bank Sentral",
+        cognitive: "C1",
+        question: "Lembaga negara independen yang bertugas mengatur dan menjaga kelancaran sistem pembayaran, menetapkan kebijakan moneter, serta menjaga stabilitas sistem keuangan nasional di Indonesia disebut sebagai ....",
+        options: [
+          "Bank Umum Swasta Nasional",
+          "Bank Perkreditan Rakyat",
+          "Bank Sentral (Bank Indonesia)",
+          "Bank Pembangunan Daerah"
+        ],
+        answer: 2,
+        explanation: "Bank Sentral di Republik Indonesia adalah Bank Indonesia (BI) yang bertugas merumuskan kebijakan moneter, mengatur sistem pembayaran, dan menjaga stabilitas nilai rupiah."
+      },
+      {
+        id: 30,
+        numLabel: "Pilihan Ganda • No. 30",
+        type: "pg",
+        element: "Lembaga Keuangan dan Perbankan (Sistem Pembayaran Digital)",
+        subMaterial: "Keuntungan QRIS bagi Pedagang",
+        cognitive: "C2",
+        question: "Saat ini banyak pedagang kuliner, toko kelontong, hingga pelaku UMKM di Kudus menyediakan kode batang QRIS (Quick Response Code Indonesian Standard) di meja kasir mereka. Salah satu keuntungan utama penggunaan sistem pembayaran digital QRIS bagi pedagang adalah ....",
+        options: [
+          "Pedagang tidak perlu lagi menyediakan barang dagangan yang berkualitas",
+          "Transaksi pembayaran tercatat secara otomatis dan rapi, praktis tanpa perlu menyiapkan uang kembalian receh, serta terhindar dari risiko menerima uang palsu",
+          "Pembeli dapat mengambil barang dagangan tanpa perlu memiliki saldo di rekening maupun dompet digital",
+          "Harga barang dagangan otomatis naik dua kali lipat setiap kali dipindai"
+        ],
+        answer: 1,
+        explanation: "QRIS memudahkan pedagang menerima pembayaran dari berbagai aplikasi perbankan/e-wallet dengan satu kode QR, pencatatan transaksi otomatis, bebas uang palsu, dan tidak repot mencari uang kembalian."
+      },
+
+      // -------------------- SEJARAH LOKAL & TOPONIMI WILAYAH (NO. 31 - 40) --------------------
+      {
+        id: 31,
+        numLabel: "Pilihan Ganda • No. 31",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Asal-Usul Nama Daerah)",
+        subMaterial: "Toponimi Berdasarkan Kondisi Alam",
+        cognitive: "C2",
+        question: "Dalam kajian sejarah lokal, banyak nama desa atau kota di Indonesia berasal dari unsur kondisi geografis, bentang alam, tumbuhan (flora), atau hewan (fauna) yang banyak dijumpai di tempat tersebut pada masa lampau, seperti nama Banyumas, Bojonegoro, atau Wonogiri. Makna yang dapat disimpulkan dari penamaan daerah berdasarkan kondisi alam tersebut adalah ....",
+        options: [
+          "Nama daerah dipilih secara acak tanpa memiliki keterkaitan dengan kehidupan masyarakatnya",
+          "Penamaan wilayah mencerminkan kedekatan masyarakat masa lalu dengan lingkungan alam sekitar serta menjadi penanda ciri khas geografis daerah tersebut",
+          "Seluruh nama daerah di Indonesia berasal dari bahasa asing bangsa penjajah",
+          "Kondisi alam suatu wilayah tidak pernah berubah sejak zaman dahulu hingga sekarang"
+        ],
+        answer: 1,
+        explanation: "Toponimi (asal-usul nama tempat) yang bersumber dari unsur alam menunjukkan bagaimana masyarakat terdahulu mengamati dan berinteraksi erat dengan lingkungan geografisnya."
+      },
+      {
+        id: 32,
+        numLabel: "Pilihan Ganda • No. 32",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Pelestarian Budaya Lokal)",
+        subMaterial: "Pelestarian Sejarah dan Budaya Lokal",
+        cognitive: "C2",
+        question: "Pemerintah Kabupaten Kudus bekerja sama dengan sekolah-sekolah mengadakan program pengenalan sejarah lokal dan asal-usul nama desa kepada para pelajar SMP. Tujuan utama dari kegiatan tersebut adalah ....",
+        options: [
+          "Menggantikan seluruh pelajaran ilmu pengetahuan alam dengan pelajaran sejarah desa",
+          "Menumbuhkan rasa cinta tanah air, kebanggaan terhadap identitas daerah, serta kesadaran generasi muda untuk melestarikan warisan budaya lokal",
+          "Mendorong pelajar untuk melupakan sejarah nasional bangsa Indonesia",
+          "Membatasi pelajar agar tidak mempelajari perkembangan teknologi modern"
+        ],
+        answer: 1,
+        explanation: "Pengenalan sejarah lokal dan toponimi desa bertujuan menanamkan rasa memiliki (sense of belonging), identitas budaya, dan kepedulian generasi muda terhadap warisan leluhur daerahnya."
+      },
+      {
+        id: 33,
+        numLabel: "Pilihan Ganda • No. 33",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Toponimi)",
+        subMaterial: "Pentingnya Mempelajari Toponimi",
+        cognitive: "C3",
+        question: "Di tengah derasnya arus globalisasi dan budaya populer asing, banyak generasi muda yang lebih mengenal nama-nama tempat di luar negeri dibandingkan asal-usul nama wilayahnya sendiri. Dampak negatif yang dapat timbul apabila generasi sekarang tidak mempelajari toponimi dan sejarah daerahnya adalah ....",
+        options: [
+          "Semakin berkembangnya wisata sejarah lokal yang dikelola oleh pemuda desa",
+          "Lunturnya jati diri dan kebanggaan budaya lokal serta terputusnya pemahaman nilai-nilai kearifan sejarah yang diwariskan para leluhur",
+          "Meningkatnya jumlah peneliti sejarah lokal dari kalangan remaja",
+          "Terjaganya naskah-naskah kuno dan cerita rakyat daerah secara turun-temurun"
+        ],
+        answer: 1,
+        explanation: "Ketidaktahuan terhadap sejarah lokal dan toponimi membuat generasi muda kehilangan akar identitas budaya dan nilai kearifan lokal yang terkandung dalam sejarah daerahnya."
+      },
+      {
+        id: 34,
+        numLabel: "Pilihan Ganda • No. 34",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Akulturasi Budaya)",
+        subMaterial: "Akulturasi Budaya pada Menara Kudus",
+        cognitive: "C3",
+        question: "Bangunan Menara Kudus yang berdiri di kompleks Masjid Al-Aqsha Kudus memiliki bentuk fisik yang sangat unik karena susunan bata merah dan bentuk bangunannya menyerupai candi langgam Jawa-Hindu dengan atap tajug tumpang. Fenomena sejarah yang tercermin dari keunikan arsitektur bangunan tersebut adalah ....",
+        options: [
+          "Terjadinya pemaksaan budaya oleh penguasa asing melalui peperangan terbuka",
+          "Terjadinya akulturasi budaya yang harmonis dan damai antara tradisi Hindu-Jawa dan ajaran Islam dalam strategi dakwah Sunan Kudus",
+          "Penghapusan seluruh unsur seni bangunan lokal masyarakat Jawa oleh para wali",
+          "Menara Kudus dibangun sepenuhnya pada masa penjajahan Belanda sebagai benteng pertahanan"
+        ],
+        answer: 1,
+        explanation: "Menara Kudus merupakan bukti nyata akulturasi budaya yang damai dan toleran, di mana Sunan Kudus memadukan arsitektur candi Hindu-Jawa yang sudah akrab di masyarakat dengan fungsi masjid Islam."
+      },
+      {
+        id: 35,
+        numLabel: "Pilihan Ganda • No. 35",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Toponimi)",
+        subMaterial: "Nilai Sejarah dan Budaya Nama Tempat",
+        cognitive: "C4",
+        question: "Dalam sebuah diskusi kelas mengenai toponimi, Dimas berpendapat bahwa <em>'nama suatu daerah hanyalah sekadar label alamat geografis untuk mempermudah pengiriman surat dan peta, sehingga tidak memiliki makna khusus.'</em> Sementara itu, Salsa berpendapat bahwa <em>'nama suatu daerah menyimpan rekam jejak sejarah, peristiwa penting, maupun nilai budaya masyarakat pendukungnya.'</em><br/><br/>Berdasarkan kaidah ilmu sejarah, penilaian yang paling tepat terhadap kedua pendapat tersebut adalah ....",
+        options: [
+          "Pendapat Dimas paling tepat karena nama tempat selalu dibuat oleh petugas kantor pos",
+          "Pendapat Salsa paling tepat karena nama tempat (toponimi) merupakan memori kolektif yang merekam sejarah, kondisi geografis, dan budaya masyarakatnya",
+          "Kedua pendapat salah karena nama daerah hanya boleh diberikan berdasarkan nama gunung",
+          "Pendapat Dimas lebih tepat karena sejarah lokal tidak memengaruhi identitas suatu wilayah"
+        ],
+        answer: 1,
+        explanation: "Pendapat Salsa tepat. Dalam kajian sejarah dan geografi budaya, toponimi bukan sekadar label koordinat, melainkan dokumen sejarah hidup yang merekam asal-usul, nilai, dan peristiwa masa lalu suatu masyarakat."
+      },
+      {
+        id: 36,
+        numLabel: "Pilihan Ganda • No. 36",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Pelestarian Sejarah Lokal)",
+        subMaterial: "Dokumentasi Sejarah Asal-Usul Desa",
+        cognitive: "C3",
+        question: "Pemerintah daerah berencana melestarikan dan mengenalkan sejarah asal-usul desa agar tidak hilang ditelan zaman dan mudah dipelajari oleh generasi muda. Langkah strategis dan dokumentasi yang paling tepat dilakukan untuk mewujudkan tujuan tersebut adalah ....",
+        options: [
+          "Menyimpan seluruh catatan sejarah desa di ruang tertutup agar tidak dibaca oleh siapa pun",
+          "Menyusun buku profil sejarah desa, membuat arsip digital atau museum mini desa, serta mengintegrasikannya ke dalam pembelajaran muatan lokal sekolah",
+          "Mengganti seluruh nama desa bersejarah dengan nomor urut agar lebih modern",
+          "Melarang para sesepuh desa menceritakan sejarah masa lalu kepada anak-anak muda"
+        ],
+        answer: 1,
+        explanation: "Dokumentasi tertulis (buku profil), digitalisasi arsip, dan integrasi dalam pembelajaran muatan lokal merupakan langkah strategis agar sejarah desa lestari dan mudah diakses generasi muda."
+      },
+      {
+        id: 37,
+        numLabel: "Pilihan Ganda • No. 37",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Sumber Sejarah)",
+        subMaterial: "Sumber Sejarah Penamaan Kali Gelis",
+        cognitive: "C2",
+        question: "Seorang peneliti sejarah lokal ingin menelusuri asal-usul penamaan sungai 'Kali Gelis' yang membelah wilayah Kabupaten Kudus dan berkaitan dengan kisah sejarah Sunan Kudus. Sumber informasi yang paling tepat dan valid digunakan oleh peneliti tersebut adalah ....",
+        options: [
+          "Buku panduan wisata mancanegara tentang benua Eropa",
+          "Wawancara dengan sesepuh atau sejarawan lokal Kudus, naskah babad/kronik daerah, serta arsip sejarah Kabupaten Kudus",
+          "Ramalan cuaca harian dan jadwal keberangkatan kereta api",
+          "Komentar anonim di media sosial yang tidak memiliki rujukan sumber"
+        ],
+        answer: 1,
+        explanation: "Penelitian sejarah lokal (toponimi) memerlukan sumber lisan dari sesepuh/tokoh adat setempat serta sumber tertulis berupa naskah babad lokal dan arsip sejarah daerah."
+      },
+      {
+        id: 38,
+        numLabel: "Pilihan Ganda • No. 38",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Sejarah Kabupaten Kudus)",
+        subMaterial: "Asal-Usul Nama Kudus (Al-Quds)",
+        cognitive: "C1",
+        question: "Saat melakukan studi wisata ke Masjid Menara Kudus, pemandu wisata menjelaskan bahwa nama Kabupaten 'Kudus' diberikan oleh Sayyid Ja'far Shadiq (Sunan Kudus) sepulang menuntut ilmu dari Baitul Maqdis (Yerusalem), yang diambil dari kata bahasa Arab <strong>'Al-Quds'</strong>. Arti dari kata 'Al-Quds' tersebut adalah ....",
+        options: [
+          "Makmur",
+          "Suci",
+          "Besar",
+          "Damai"
+        ],
+        answer: 1,
+        explanation: "Kata 'Al-Quds' dalam bahasa Arab berarti 'Suci', yang kemudian dilafalkan masyarakat Jawa menjadi 'Kudus' (dan nama masjidnya diberi nama Masjid Al-Aqsha)."
+      },
+      {
+        id: 39,
+        numLabel: "Pilihan Ganda • No. 39",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Toponimi Kabupaten Kudus)",
+        subMaterial: "Toponimi Desa Sunggingan Kudus",
+        cognitive: "C2",
+        question: "Berdasarkan pengamatan sejarah lokal di Kabupaten Kudus, terdapat sebuah wilayah bernama Desa Sunggingan yang letaknya tidak jauh dari kawasan Menara Kudus. Kata 'sungging' dalam tradisi budaya Jawa merujuk pada aktivitas masyarakat pada masa lalu, yaitu ....",
+        options: [
+          "Keahlian masyarakat dalam seni melukis, memahat, atau memberi hiasan warna-warni (menyungging) pada ukiran maupun bangunan",
+          "Aktivitas penangkapan ikan paus di laut lepas",
+          "Kegiatan penambangan batu bara di lereng pegunungan",
+          "Pembuatan kapal layar berukuran raksasa untuk pelayaran samudra"
+        ],
+        answer: 0,
+        explanation: "Dalam bahasa Jawa, 'menyungging' berarti melukis atau menghias ukiran/wayang/ornamen. Desa Sunggingan dahulu merupakan permukiman para seniman pelukis dan pengukir hiasan."
+      },
+      {
+        id: 40,
+        numLabel: "Pilihan Ganda • No. 40",
+        type: "pg",
+        element: "Sejarah Lokal dan Toponimi Wilayah (Identitas Daerah Kudus)",
+        subMaterial: "Julukan Kudus sebagai Kota Kretek",
+        cognitive: "C3",
+        question: "Kabupaten Kudus dikenal luas di tingkat nasional maupun internasional dengan julukan sebagai <strong>'Kota Kretek'</strong> yang berawal dari penemuan rokok kretek oleh Haji Djamhari pada akhir abad ke-19 dan berkembang pesat pada masa Nitisemito. Dampak sejarah perkembangan industri tersebut terhadap identitas dan kehidupan daerah Kabupaten Kudus adalah ....",
+        options: [
+          "Menjadikan Kabupaten Kudus kehilangan seluruh warisan budaya religius Wali Songo",
+          "Membentuk identitas historis Kudus sebagai pusat kelahiran industri kretek Indonesia, menjadi penggerak utama perekonomian dan penyerapan tenaga kerja, serta melahirkan ikon wisata sejarah seperti Museum Kretek",
+          "Menyebabkan seluruh lahan pertanian di Kudus berubah menjadi kawasan pertambangan emas",
+          "Membuat masyarakat Kudus hanya bergantung pada sektor perikanan laut"
+        ],
+        answer: 1,
+        explanation: "Industri kretek membentuk identitas ekonomi dan historis Kabupaten Kudus sebagai pelopor industri kretek nasional, menyerap puluhan ribu tenaga kerja, serta diabadikan dalam Museum Kretek."
+      },
+
+      // -------------------- SOAL URAIAN (ROMAWI II NO. 1 - 5 / SOAL 41 - 45) --------------------
+      {
+        id: 41,
+        numLabel: "Uraian • Romawi II No. 1",
+        type: "essay",
+        element: "Kondisi Geografis & Pelestarian SDA (Perubahan Iklim)",
+        subMaterial: "Kolaborasi Mitigasi dan Adaptasi Perubahan Iklim di Kudus",
+        cognitive: "C4",
+        question: "Fenomena perubahan iklim global berdampak nyata terhadap kehidupan masyarakat, seperti meningkatnya suhu udara, ketidakpastian musim, hingga risiko banjir saat curah hujan ekstrem maupun kekeringan saat kemarau panjang. Menurut pendapatmu, bagaimana bentuk kerja sama yang konkret antara masyarakat dan pemerintah Kabupaten Kudus dalam menghadapi serta mengurangi dampak perubahan iklim tersebut? Jelaskan minimal 3 upaya kolaboratif!",
+        rubric: [
+          "1. Pengelolaan sampah dan kebersihan saluran drainase/sungai: Pemerintah menyediakan armada pengangkutan serta bank sampah, sementara masyarakat disiplin memilah sampah dan rutin melakukan kerja bakti membersihkan selokan untuk mencegah banjir.",
+          "2. Penghijauan dan pelestarian kawasan resapan air (seperti lereng Gunung Muria dan ruang terbuka hijau kota): Pemerintah mengadakan program reboisasi dan penyediaan bibit pohon, sementara masyarakat aktif menanam dan merawat pohon.",
+          "3. Adaptasi sektor pertanian dan hemat energi: Pemerintah membangun embung/irigasi serta sosialisasi peringatan dini BMKG, sementara petani menyesuaikan pola tanam hemat air dan masyarakat mengurangi emisi kendaraan bermotor."
+        ],
+        scoringGuide: "Skor Maksimal 20: Menyebutkan dan menjelaskan 3 bentuk kerja sama konkret masyarakat & Pemkab Kudus secara logis dan relevan (skor 18–20); menjelaskan 2 bentuk kerja sama dengan baik (skor 13–17); menjelaskan 1 bentuk kerja sama (skor 7–12); jawaban kurang relevan (skor 1–6)."
+      },
+      {
+        id: 42,
+        numLabel: "Uraian • Romawi II No. 2",
+        type: "essay",
+        element: "Kemajemukan Masyarakat Indonesia (Norma Sosial)",
+        subMaterial: "Pengertian dan 4 Macam Jenis Norma",
+        cognitive: "C2",
+        question: "Dalam kehidupan bermasyarakat, keberadaan aturan sosial sangat diperlukan untuk menjaga ketertiban dan keharmonisan bersama. Jelaskan apa yang dimaksud dengan <strong>norma</strong>, kemudian sebutkan dan jelaskan secara singkat <strong>4 (empat) macam jenis norma</strong> yang berlaku di masyarakat!",
+        rubric: [
+          "Pengertian Norma: Norma adalah kaidah, pedoman, atau aturan tingkah laku yang berlaku dalam kehidupan bermasyarakat untuk mengatur perilaku manusia agar tercipta ketertiban, keadilan, dan kedamaian.",
+          "Empat Macam Jenis Norma: (1) Norma Agama: aturan yang bersumber dari wahyu Tuhan Yang Maha Esa melalui kitab suci (sanksi berupa dosa/balasan di akhirat). (2) Norma Kesusilaan: aturan yang bersumber dari hati nurani manusia tentang baik dan buruk (sanksi berupa rasa bersalah/menyesal). (3) Norma Kesopanan: aturan yang bersumber dari pergaulan dan tata krama masyarakat setempat (sanksi berupa celaan/dikucilkan). (4) Norma Hukum: aturan yang dibuat oleh lembaga negara yang berwenang dan bersifat tegas serta memaksa (sanksi berupa denda atau penjara)."
+        ],
+        scoringGuide: "Skor Maksimal 20: Menjelaskan pengertian norma dengan tepat (4 poin) + menyebutkan dan menjelaskan 4 macam norma beserta sumber/sanksinya secara lengkap (4 × 4 = 16 poin)."
+      },
+      {
+        id: 43,
+        numLabel: "Uraian • Romawi II No. 3",
+        type: "essay",
+        element: "Lembaga Keuangan dan Perbankan (Peran dan Manfaat Bank)",
+        subMaterial: "Manfaat Bank bagi Masyarakat",
+        cognitive: "C2",
+        question: "Lembaga perbankan memiliki peranan yang sangat penting dalam menunjang kelancaran aktivitas ekonomi masyarakat sehari-hari. Sebutkan dan jelaskan <strong>4 (empat) manfaat utama bank bagi masyarakat</strong>!",
+        rubric: [
+          "1. Tempat menyimpan dana secara aman (menghimpun dana): Masyarakat dapat menyimpan uang dalam bentuk tabungan, giro, atau deposito yang aman dari risiko kehilangan dan memperoleh bunga/bagi hasil.",
+          "2. Penyedia fasilitas kredit atau pinjaman modal: Membantu masyarakat dan pelaku UMKM memperoleh tambahan modal usaha maupun pembiayaan kebutuhan produktif.",
+          "3. Mempermudah lalu lintas pembayaran dan transfer uang: Memungkinkan masyarakat melakukan pengiriman uang antarwilayah, pembayaran tagihan, dan transaksi nontunai (ATM, mobile banking, QRIS) dengan cepat dan praktis.",
+          "4. Mendukung perencanaan keuangan dan investasi masa depan: Membantu masyarakat mengelola keuangan secara terencana (misalnya tabungan pendidikan atau dana hari tua) serta mendorong pertumbuhan ekonomi daerah."
+        ],
+        scoringGuide: "Skor Maksimal 20: Menyebutkan dan menjelaskan 4 manfaat bank bagi masyarakat secara jelas dan runtut (masing-masing poin bernilai maksimal 5 skor)."
+      },
+      {
+        id: 44,
+        numLabel: "Uraian • Romawi II No. 4",
+        type: "essay",
+        element: "Sejarah Lokal dan Akulturasi Budaya (Bangunan Bersejarah Kudus)",
+        subMaterial: "Nilai Budaya pada Bangunan Tajug di Kudus",
+        cognitive: "C4",
+        illustration: SVG_MENARA_KUDUS,
+        question: "Perhatikan ilustrasi bangunan bersejarah <strong>Menara Kudus (Masjid Al-Aqsha Manarat Qudus)</strong> di atas! Bentuk arsitekturnya memperlihatkan perpaduan antara struktur bata merah berundak menyerupai candi corak Hindu-Jawa dengan atap tajug tumpang dua khas masjid Nusantara. Analisislah <strong>nilai-nilai budaya dan keteladanan</strong> yang tercermin dari bentuk arsitektur bangunan tersebut!",
+        rubric: [
+          "1. Nilai Toleransi dan Penghormatan terhadap Budaya Lokal: Sunan Kudus tidak merobohkan atau menghapus tradisi arsitektur Hindu-Jawa yang sudah mengakar di masyarakat, melainkan menghargainya sebagai wujud dakwah yang damai dan penuh kebijaksanaan.",
+          "2. Nilai Akulturasi Budaya yang Harmonis: Bangunan tersebut menunjukkan keterbukaan budaya Islam Nusantara dalam memadukan unsur seni bangunan lokal (candi bata merah) dengan fungsi peribadatan Islam (masjid beratap tajug dan bedug).",
+          "3. Nilai Persatuan dan Kerukunan Umat: Arsitektur Menara Kudus menjadi simbol bahwa perbedaan latar belakang budaya dapat disatukan menjadi karya peradaban luhur yang mempererat persaudaraan masyarakat Kudus hingga masa kini."
+        ],
+        scoringGuide: "Skor Maksimal 20: Mampu menganalisis minimal 3 nilai budaya (toleransi, akulturasi damai, kerukunan/kearifan dakwah) dengan argumentasi yang mendalam (skor 18–20); menganalisis 2 nilai budaya dengan baik (skor 12–17); menganalisis 1 nilai budaya (skor 6–11)."
+      },
+      {
+        id: 45,
+        numLabel: "Uraian • Romawi II No. 5",
+        type: "essay",
+        element: "Kemajemukan Masyarakat Indonesia (Pelanggaran Norma dan Sanksi)",
+        subMaterial: "Analisis Pelanggaran Norma Agama dan Sanksinya",
+        cognitive: "C4",
+        question: "<strong>Studi Kasus:</strong> Saat kegiatan pembelajaran berlangsung di kelas VIII, seorang murid berbicara dengan nada kasar, membentak, serta membantah nasihat gurunya di hadapan teman-teman sekelasnya.<br/><br/>Berdasarkan studi kasus tersebut:<br/>a) Analisislah mengapa perilaku murid tersebut dikategorikan sebagai bentuk <strong>pelanggaran norma agama</strong>!<br/>b) Tentukan bentuk <strong>sanksi atau tindakan pembinaan yang tepat dan edukatif</strong> agar murid tersebut menyadari kesalahannya dan tidak mengulanginya lagi!",
+        rubric: [
+          "a) Analisis Pelanggaran Norma Agama: Dalam ajaran setiap agama (termasuk Islam yang menjunjung tinggi adab menuntut ilmu), umat manusia diwajibkan untuk berakhlak mulia, menjaga lisan dari perkataan kasar, serta menghormati dan memuliakan guru sebagai orang tua kedua yang menyampaikan ilmu. Membentak dan bersikap kasar kepada guru merupakan perbuatan dosa dan melanggar perintah Tuhan.",
+          "b) Sanksi yang Tepat dan Edukatif: Memberikan teguran secara bijak oleh guru/wali kelas, mewajibkan murid meminta maaf secara tulus kepada guru yang bersangkutan, memberikan pembinaan karakter melalui guru Bimbingan Konseling (BK), serta memberikan tugas refleksi diri/pembiasaan akhlak terpuji (bukan kekerasan fisik)."
+        ],
+        scoringGuide: "Skor Maksimal 20: Bagian (a) analisis alasan pelanggaran norma agama secara tepat dan mendalam (10 poin) + Bagian (b) merumuskan sanksi/pembinaan yang edukatif, proporsional, dan mendidik (10 poin)."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE APLIKASI UJIAN
+    // =========================================================================
+    let state = {
+      studentName: "",
+      studentClass: "",
+      studentAbsen: "",
+      currentIndex: 0,
+      answers: {},       // { questionId: optionIndex (number) | essayText (string) }
+      doubts: {},        // { questionId: boolean }
+      essayScores: {},   // { 41: number, 42: number, 43: number, 44: number, 45: number }
+      remainingSeconds: 60 * 60, // 60 Menit
+      timerInterval: null,
+      isSubmitted: false,
+      submittedAt: null,
+      reviewFilter: "all"
+    };
+
+    // =========================================================================
+    // 4. INISIALISASI & EVENT FORM MULAI
+    // =========================================================================
+    document.getElementById("start-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("student-name").value.trim();
+      const classVal = document.getElementById("student-class").value;
+      const absenVal = document.getElementById("student-absen").value.trim();
+      const errorBox = document.getElementById("intro-error");
+
+      if (!nameVal || !classVal || !absenVal) {
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      errorBox.classList.add("hidden");
+
+      state.studentName = nameVal;
+      state.studentClass = classVal;
+      state.studentAbsen = absenVal.padStart(2, "0");
+
+      startExam();
+    });
+
+    function startExam() {
+      // Set identitas di header ujian
+      document.getElementById("display-student-name").textContent = state.studentName;
+      document.getElementById("display-student-meta").textContent = `Kelas ${state.studentClass} • No. Absen ${state.studentAbsen} • SMP NU Al Ma'ruf Kudus`;
+
+      const initials = state.studentName
+        .split(" ")
+        .slice(0, 2)
+        .map((n) => n[0]?.toUpperCase() || "")
+        .join("");
+      document.getElementById("avatar-initials").textContent = initials || "SIS";
+
+      // Ganti tampilan ke ruang ujian
+      document.getElementById("view-intro").classList.add("hidden");
+      document.getElementById("view-result").classList.add("hidden");
+      document.getElementById("view-exam").classList.remove("hidden");
+      document.getElementById("timer-container").classList.remove("hidden");
+      document.getElementById("timer-container").classList.add("flex");
+
+      // Bangun navigasi nomor soal & tampilkan soal pertama
+      renderNavGrid();
+      renderQuestion(0);
+      updateProgress();
+      startTimer();
+    }
+
+    // =========================================================================
+    // 5. TIMER HITUNG MUNDUR 60 MENIT
+    // =========================================================================
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          submitExam(true);
+          return;
+        }
+        state.remainingSeconds--;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.remainingSeconds / 60);
+      const secs = state.remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const el = document.getElementById("timer-display");
+      el.textContent = formatted;
+
+      if (state.remainingSeconds <= 300) {
+        el.classList.remove("text-white");
+        el.classList.add("text-red-400");
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDER SOAL & INTERAKSI JAWABAN
+    // =========================================================================
+    function renderQuestion(index) {
+      state.currentIndex = index;
+      const q = QUESTIONS[index];
+
+      // Update Header Badge Soal
+      document.getElementById("q-badge-type").textContent = q.numLabel;
+      document.getElementById("q-badge-cognitive").textContent = `Level ${q.cognitive}`;
+      document.getElementById("q-badge-element").textContent = `${q.element} — ${q.subMaterial}`;
+
+      // Update Ilustrasi SVG jika ada
+      const illusBox = document.getElementById("q-illustration-box");
+      if (q.illustration) {
+        illusBox.innerHTML = q.illustration;
+        illusBox.classList.remove("hidden");
+      } else {
+        illusBox.innerHTML = "";
+        illusBox.classList.add("hidden");
+      }
+
+      // Update Teks Soal
+      document.getElementById("q-text").innerHTML = q.question;
+
+      // Render Opsi PG atau Kotak Uraian
+      const pgContainer = document.getElementById("q-options-container");
+      const essayContainer = document.getElementById("q-essay-container");
+
+      if (q.type === "pg") {
+        pgContainer.classList.remove("hidden");
+        essayContainer.classList.add("hidden");
+        pgContainer.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = state.answers[q.id] === optIdx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => selectOption(q.id, optIdx);
+          btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${
+            isSelected
+              ? "border-nu-600 bg-nu-50/80 text-nu-950 shadow-xs"
+              : "border-slate-200 hover:border-nu-300 hover:bg-slate-50 text-slate-700"
+          }`;
+
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold text-sm shrink-0 transition ${
+              isSelected
+                ? "bg-nu-700 text-white"
+                : "bg-slate-100 text-slate-600"
+            }">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm sm:text-base leading-relaxed pt-0.5">${optText}</span>
+          `;
+          pgContainer.appendChild(btn);
+        });
+      } else {
+        pgContainer.classList.add("hidden");
+        essayContainer.classList.remove("hidden");
+        const textarea = document.getElementById("essay-input");
+        textarea.value = state.answers[q.id] || "";
+        document.getElementById("essay-char-count").textContent = `${textarea.value.length} karakter`;
+
+        textarea.oninput = function () {
+          const val = textarea.value;
+          if (val.trim().length > 0) {
+            state.answers[q.id] = val;
+          } else {
+            delete state.answers[q.id];
+          }
+          document.getElementById("essay-char-count").textContent = `${val.length} karakter`;
+          renderNavGrid();
+          updateProgress();
+        };
+      }
+
+      // Tombol Ragu-ragu
+      const isDoubt = !!state.doubts[q.id];
+      const doubtBtn = document.getElementById("btn-doubt");
+      const doubtText = document.getElementById("btn-doubt-text");
+      if (isDoubt) {
+        doubtBtn.classList.remove("bg-amber-50", "text-amber-800");
+        doubtBtn.classList.add("bg-amber-400", "text-amber-950");
+        doubtText.textContent = "Ditandai Ragu";
+      } else {
+        doubtBtn.classList.add("bg-amber-50", "text-amber-800");
+        doubtBtn.classList.remove("bg-amber-400", "text-amber-950");
+        doubtText.textContent = "Ragu-ragu";
+      }
+
+      // Tombol Sebelumnya / Selanjutnya / Kumpulkan
+      document.getElementById("btn-prev").disabled = index === 0;
+      const btnNext = document.getElementById("btn-next");
+      const btnFinish = document.getElementById("btn-finish-bottom");
+
+      if (index === QUESTIONS.length - 1) {
+        btnNext.classList.add("hidden");
+        btnFinish.classList.remove("hidden");
+      } else {
+        btnNext.classList.remove("hidden");
+        btnFinish.classList.add("hidden");
+      }
+
+      renderNavGrid();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      state.answers[questionId] = optionIndex;
+      renderQuestion(state.currentIndex);
+      updateProgress();
+    }
+
+    function toggleDoubt() {
+      const q = QUESTIONS[state.currentIndex];
+      state.doubts[q.id] = !state.doubts[q.id];
+      renderQuestion(state.currentIndex);
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        renderQuestion(state.currentIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        renderQuestion(state.currentIndex + 1);
+      }
+    }
+
+    // =========================================================================
+    // 7. NAVIGASI GRID NOMOR SOAL & PROGRES
+    // =========================================================================
+    function renderNavGrid() {
+      const gridPg = document.getElementById("grid-pg");
+      const gridEssay = document.getElementById("grid-essay");
+      gridPg.innerHTML = "";
+      gridEssay.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isDoubt = !!state.doubts[q.id];
+        const isAnswered =
+          q.type === "pg"
+            ? state.answers[q.id] !== undefined
+            : typeof state.answers[q.id] === "string" && state.answers[q.id].trim().length > 0;
+
+        let colorClass = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (isCurrent) {
+          colorClass = "bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300";
+        } else if (isDoubt) {
+          colorClass = "bg-amber-400 text-amber-950 border-amber-500";
+        } else if (isAnswered) {
+          colorClass = "bg-emerald-600 text-white border-emerald-700";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          renderQuestion(idx);
+          // Tutup drawer mobile jika terbuka
+          if (window.innerWidth < 1024) {
+            document.getElementById("nav-sidebar").classList.add("hidden");
+          }
+        };
+
+        if (q.type === "pg") {
+          btn.className = `h-8 rounded-lg border text-xs font-bold transition flex items-center justify-center cursor-pointer ${colorClass}`;
+          btn.textContent = q.id;
+          gridPg.appendChild(btn);
+        } else {
+          const essayNum = q.id - 40;
+          btn.className = `py-2 rounded-lg border text-xs font-bold transition flex items-center justify-center cursor-pointer ${colorClass}`;
+          btn.textContent = `II.${essayNum}`;
+          gridEssay.appendChild(btn);
+        }
+      });
+    }
+
+    function toggleMobileNav() {
+      const sidebar = document.getElementById("nav-sidebar");
+      sidebar.classList.toggle("hidden");
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      QUESTIONS.forEach((q) => {
+        if (q.type === "pg" && state.answers[q.id] !== undefined) {
+          answeredCount++;
+        } else if (q.type === "essay" && typeof state.answers[q.id] === "string" && state.answers[q.id].trim().length > 0) {
+          answeredCount++;
+        }
+      });
+
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("progress-text").textContent = `${answeredCount} / ${QUESTIONS.length} Terjawab (${pct}%)`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 8. PENGUMPULAN JAWABAN, SKOR & MODE KUNCI GURU
+    // =========================================================================
+    function openConfirmModal() {
+      let answeredCount = 0;
+      QUESTIONS.forEach((q) => {
+        if (q.type === "pg" && state.answers[q.id] !== undefined) answeredCount++;
+        if (q.type === "essay" && typeof state.answers[q.id] === "string" && state.answers[q.id].trim().length > 0) answeredCount++;
+      });
+
+      const unanswered = QUESTIONS.length - answeredCount;
+      const summaryEl = document.getElementById("confirm-summary-text");
+      if (unanswered > 0) {
+        summaryEl.innerHTML = `Anda telah menjawab <strong>${answeredCount} dari 45 soal</strong>. Masih terdapat <strong class="text-amber-600">${unanswered} soal belum dijawab</strong>. Yakin ingin mengumpulkan sekarang?`;
+      } else {
+        summaryEl.innerHTML = `Selamat! Seluruh <strong>45 soal</strong> telah terjawab. Klik <strong>Ya, Kumpulkan</strong> untuk melihat skor dan pembahasan lengkap.`;
+      }
+      document.getElementById("modal-confirm").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("modal-confirm").classList.add("hidden");
+    }
+
+    function submitExam(isAutoTimeout = false) {
+      closeConfirmModal();
+      if (state.timerInterval) clearInterval(state.timerInterval);
+
+      state.isSubmitted = true;
+      const now = new Date();
+      state.submittedAt = now.toLocaleString("id-ID", {
+        dateStyle: "long",
+        timeStyle: "short"
+      });
+
+      // Inisialisasi skor uraian default 0 jika belum dinilai
+      [41, 42, 43, 44, 45].forEach((id) => {
+        if (state.essayScores[id] === undefined) state.essayScores[id] = 0;
+      });
+
+      showResultView(isAutoTimeout ? "Waktu Habis (Otomatis Terkumpul)" : state.submittedAt);
+    }
+
+    // Akses langsung untuk guru/pengawas melihat seluruh kunci, kisi-kisi, dan rubrik
+    function openTeacherPreview() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      if (!state.studentName) {
+        state.studentName = "Mode Pratinjau Guru / Kunci Jawaban";
+        state.studentClass = "VIII (Semua Kelas)";
+        state.studentAbsen = "-";
+      }
+      [41, 42, 43, 44, 45].forEach((id) => {
+        if (state.essayScores[id] === undefined) state.essayScores[id] = 20;
+      });
+      state.isSubmitted = true;
+      showResultView("Pratinjau Kunci & Kisi-Kisi");
+    }
+
+    function showResultView(timestampLabel) {
+      document.getElementById("view-intro").classList.add("hidden");
+      document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("timer-container").classList.add("hidden");
+      document.getElementById("view-result").classList.remove("hidden");
+
+      document.getElementById("res-student-name").textContent = state.studentName;
+      document.getElementById("res-student-meta").textContent = `Kelas ${state.studentClass} • No. Absen ${state.studentAbsen} • SMP NU Al Ma'ruf Kudus • ${timestampLabel}`;
+
+      recalculateScores();
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function recalculateScores() {
+      // Hitung PG Benar
+      let pgCorrect = 0;
+      QUESTIONS.filter((q) => q.type === "pg").forEach((q) => {
+        if (state.answers[q.id] === q.answer) {
+          pgCorrect++;
+        }
+      });
+
+      const pgScore100 = (pgCorrect / 40) * 100;
+
+      // Hitung Total Skor Uraian (5 soal x max 20 = 100)
+      let essayTotal = 0;
+      [41, 42, 43, 44, 45].forEach((id) => {
+        const val = Number(state.essayScores[id]) || 0;
+        essayTotal += Math.min(20, Math.max(0, val));
+      });
+
+      // Nilai Akhir Gabungan: 70% PG + 30% Uraian
+      const finalScore = pgScore100 * 0.7 + essayTotal * 0.3;
+
+      document.getElementById("res-pg-correct").textContent = pgCorrect;
+      document.getElementById("res-pg-score").textContent = pgScore100.toFixed(1);
+      document.getElementById("res-essay-score").textContent = essayTotal;
+      document.getElementById("res-final-score").textContent = finalScore.toFixed(1);
+
+      // Predikat & Status KKTP (75)
+      let predikat = "D (Perlu Bimbingan)";
+      if (finalScore >= 90) predikat = "A (Sangat Baik)";
+      else if (finalScore >= 80) predikat = "B (Baik)";
+      else if (finalScore >= 75) predikat = "C (Cukup / Tuntas)";
+
+      document.getElementById("res-predicate").textContent = predikat;
+
+      const statusBadge = document.getElementById("res-status-badge");
+      if (finalScore >= 75) {
+        statusBadge.textContent = "TUNTAS KKTP (≥ 75)";
+        statusBadge.className = "mt-2 inline-block px-3 py-1 rounded-lg font-display font-bold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+      } else {
+        statusBadge.textContent = "BELUM TUNTAS (< 75)";
+        statusBadge.className = "mt-2 inline-block px-3 py-1 rounded-lg font-display font-bold text-sm bg-amber-100 text-amber-800 border border-amber-300";
+      }
+    }
+
+    function updateEssayScore(questionId, inputVal) {
+      let num = parseInt(inputVal, 10);
+      if (isNaN(num)) num = 0;
+      if (num < 0) num = 0;
+      if (num > 20) num = 20;
+      state.essayScores[questionId] = num;
+      recalculateScores();
+    }
+
+    function filterReview(mode) {
+      state.reviewFilter = mode;
+      const tabs = ["all", "pg", "essay", "wrong"];
+      tabs.forEach((t) => {
+        const el = document.getElementById(`tab-${t}`);
+        if (t === mode) {
+          el.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-nu-700 text-white transition cursor-pointer";
+        } else if (t === "wrong") {
+          el.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer";
+        } else {
+          el.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      const filtered = QUESTIONS.filter((q) => {
+        if (state.reviewFilter === "pg") return q.type === "pg";
+        if (state.reviewFilter === "essay") return q.type === "essay";
+        if (state.reviewFilter === "wrong") {
+          if (q.type === "pg") return state.answers[q.id] !== q.answer;
+          return !state.answers[q.id] || state.answers[q.id].trim().length === 0;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
+            Tidak ada soal yang masuk dalam kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden print-break-inside";
+
+        if (q.type === "pg") {
+          const userAns = state.answers[q.id];
+          const isCorrect = userAns === q.answer;
+          const isUnanswered = userAns === undefined;
+
+          let statusPill = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-700">Salah</span>`;
+          if (isCorrect) {
+            statusPill = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Benar (+1)</span>`;
+          } else if (isUnanswered) {
+            statusPill = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200 text-slate-700">Tidak Dijawab</span>`;
+          }
+
+          const optionsHtml = q.options
+            .map((opt, idx) => {
+              const isKey = idx === q.answer;
+              const isUserPick = idx === userAns;
+              let rowStyle = "border-slate-200 bg-white text-slate-700";
+              let badge = "";
+
+              if (isKey) {
+                rowStyle = "border-emerald-500 bg-emerald-50/80 text-emerald-950 font-semibold";
+                badge = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">✓ Kunci Jawaban</span>`;
+              } else if (isUserPick && !isKey) {
+                rowStyle = "border-red-400 bg-red-50 text-red-900";
+                badge = `<span class="ml-auto text-xs font-bold text-red-600 shrink-0">✗ Jawaban Anda</span>`;
+              }
+
+              return `
+                <div class="p-3 rounded-xl border ${rowStyle} flex items-start gap-3 text-sm">
+                  <span class="font-display font-bold">${letters[idx]}.</span>
+                  <span class="flex-1">${opt}</span>
+                  ${badge}
+                </div>
+              `;
+            })
+            .join("");
+
+          card.innerHTML = `
+            <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display font-bold text-sm text-slate-800">${q.numLabel}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Level ${q.cognitive}</span>
+                ${statusPill}
+              </div>
+              <span class="text-xs text-slate-500 font-medium">${q.element} • ${q.subMaterial}</span>
+            </div>
+            <div class="p-5 space-y-4">
+              ${q.illustration ? `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200">${q.illustration}</div>` : ""}
+              <div class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">${q.question}</div>
+              <div class="space-y-2">${optionsHtml}</div>
+              <div class="p-3.5 rounded-xl bg-nu-50 border border-nu-200 text-xs sm:text-sm text-nu-950">
+                <strong class="text-nu-800">Pembahasan:</strong> ${q.explanation}
+              </div>
+            </div>
+          `;
+        } else {
+          // Soal Uraian (Romawi II No. 1-5)
+          const userText = state.answers[q.id] ? state.answers[q.id] : "(Peserta didik tidak menuliskan jawaban)";
+          const currentScore = state.essayScores[q.id] ?? 0;
+
+          card.innerHTML = `
+            <div class="bg-amber-50/70 px-5 py-3 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display font-bold text-sm text-amber-950">${q.numLabel}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-900 text-xs font-bold">Level ${q.cognitive}</span>
+              </div>
+              <span class="text-xs text-slate-600 font-medium">${q.element} • ${q.subMaterial}</span>
+            </div>
+            <div class="p-5 space-y-4">
+              ${q.illustration ? `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200">${q.illustration}</div>` : ""}
+              <div class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">${q.question}</div>
+              
+              <!-- Jawaban Siswa -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Jawaban Peserta Didik:</div>
+                <div class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${userText}</div>
+              </div>
+
+              <!-- Kunci & Pedoman Penskoran Guru -->
+              <div class="p-4 rounded-xl bg-nu-50 border border-nu-200 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-nu-800">Kunci Jawaban / Poin Utama Rubrik:</div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                  ${q.rubric.map((r) => `<li>${r}</li>`).join("")}
+                </ul>
+                <div class="pt-2 border-t border-nu-200/80 text-xs text-nu-900">
+                  <strong>Pedoman Penskoran:</strong> ${q.scoringGuide}
+                </div>
+              </div>
+
+              <!-- Input Skor Uraian (0 - 20) -->
+              <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-slate-100 px-4 py-3 rounded-xl border border-slate-200">
+                <label for="score-input-${q.id}" class="text-xs sm:text-sm font-bold text-slate-700">
+                  Input Skor Penilaian Guru / Mandiri (Skala 0 – 20):
+                </label>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="score-input-${q.id}" min="0" max="20" value="${currentScore}" oninput="updateEssayScore(${q.id}, this.value)" class="w-20 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-display font-bold text-center text-nu-800 focus:border-nu-600 outline-none" />
+                  <span class="text-xs font-semibold text-slate-500">/ 20 Poin</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 9. EKSPOR REKAP NILAI KE CSV & RESET UJIAN
+    // =========================================================================
+    function exportCSV() {
+      let pgCorrect = 0;
+      QUESTIONS.filter((q) => q.type === "pg").forEach((q) => {
+        if (state.answers[q.id] === q.answer) pgCorrect++;
+      });
+      const pgScore100 = ((pgCorrect / 40) * 100).toFixed(1);
+      const essayTotal = [41, 42, 43, 44, 45].reduce((acc, id) => acc + (Number(state.essayScores[id]) || 0), 0);
+      const finalScore = (pgScore100 * 0.7 + essayTotal * 0.3).toFixed(1);
+
+      const rows = [
+        ["Satuan Pendidikan", "SMP NU Al Ma'ruf Kudus"],
+        ["Asesmen", "ASAS Ganjil IPS Kelas VIII Tahun Ajaran 2026/2027"],
+        ["Nama Peserta Didik", state.studentName],
+        ["Kelas", state.studentClass],
+        ["Nomor Absen", state.studentAbsen],
+        ["Benar Pilihan Ganda", `${pgCorrect} / 40`],
+        ["Skor Pilihan Ganda (0-100)", pgScore100],
+        ["Skor Uraian (0-100)", essayTotal],
+        ["Nilai Akhir (70% PG + 30% Uraian)", finalScore],
+        [],
+        ["No Soal", "Bentuk", "Elemen", "Level Kognitif", "Jawaban Siswa", "Kunci", "Status/Skor"]
+      ];
+
+      const letters = ["A", "B", "C", "D"];
+      QUESTIONS.forEach((q) => {
+        if (q.type === "pg") {
+          const u = state.answers[q.id] !== undefined ? letters[state.answers[q.id]] : "-";
+          const k = letters[q.answer];
+          const st = state.answers[q.id] === q.answer ? "Benar" : "Salah";
+          rows.push([q.id, "PG", q.element, q.cognitive, u, k, st]);
+        } else {
+          const uText = (state.answers[q.id] || "-").replace(/"/g, '""');
+          rows.push([`Rom II No.${q.id - 40}`, "Uraian", q.element, q.cognitive, `"${uText}"`, "Lihat Rubrik", state.essayScores[q.id] || 0]);
+        }
+      });
+
+      const csvContent = "data:text/csv;charset=utf-8," + rows.map((e) => e.join(",")).join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      const safeName = state.studentName.replace(/[^a-zA-Z0-9]/g, "_");
+      link.setAttribute("download", `Hasil_ASAS_IPS_VIII_${safeName}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function resetExam() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state = {
+        studentName: "",
+        studentClass: "",
+        studentAbsen: "",
+        currentIndex: 0,
+        answers: {},
+        doubts: {},
+        essayScores: {},
+        remainingSeconds: 60 * 60,
+        timerInterval: null,
+        isSubmitted: false,
+        submittedAt: null,
+        reviewFilter: "all"
+      };
+      document.getElementById("start-form").reset();
+      document.getElementById("view-result").classList.add("hidden");
+      document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("timer-container").classList.add("hidden");
+      document.getElementById("view-intro").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
